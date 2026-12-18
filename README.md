@@ -1,44 +1,24 @@
-# 🚀 Jhon E. Martinez — AI Portfolio
+# Jhon Martinez · Portfólio de demos de IA
 
-Portfolio web interativo apresentando **124 projetos de IA de vanguarda**: RAG, LLMs, Multi-Agents, MLOps, Computer Vision, NLP e muito mais.
+**221 demos de estudo de IA aplicada**, para testar no navegador: RAG, agentes, Machine Learning, MLOps, visão computacional, NLP, dados e SRE.
 
-🔗 **Live:** https://jhondados.github.io/portfolio
+🔗 **Ao vivo:** https://jhondados.github.io/portfolio/
 
-## ✨ Features
+> Todas as demos usam **dados simulados**. Servem para mostrar ideias de arquitetura e interação, não resultados de clientes.
+> Os projetos completos, com código, testes e CI, ficam fixados no perfil: [github.com/jhondados](https://github.com/jhondados).
 
-- 🎨 **Design de última geração** — UI/UX elegante com Tailwind CSS
-- 🌗 **Modo claro/escuro** — alternância suave com alto contraste
-- ⚡ **Demos interativas ao vivo** — cada categoria de projeto tem uma demo funcional:
-  - **RAG**: pipeline de recuperação + geração ao vivo
-  - **Agents**: orquestração multi-agente sequencial
-  - **ML**: scoring de churn com sliders em tempo real
-  - **NLP**: análise de sentimento e entidades em PT-BR
-  - **Vision**: detecção de objetos com bounding boxes animados
-  - **Pipeline**: fluxo de dados streaming visual
-  - **Security**: feed de ameaças em tempo real
-  - **Chart**: forecasting com bandas de confiança
-  - **Chat**: assistente jurídico AI interativo
-- 🔍 **Busca + filtros** por nome, tecnologia e categoria
-- 📱 **100% responsivo** — mobile, tablet e desktop
-- ⚛️ **React 18** + Tailwind CSS (zero build, single-file)
+## Estrutura
 
-## 🛠 Stack
+- `index.html`: o portfólio, em React 18 + Tailwind, num arquivo só, sem build.
+- `demos/<projeto>/index.html`: cada demo, servida em `jhondados.github.io/portfolio/demos/<projeto>/`.
 
-`React 18` · `Tailwind CSS` · `Canvas API` · `HTML5` · `CSS3` · `JavaScript ES6+`
-
-## 🏃 Rodar localmente
+## Rodar localmente
 
 ```bash
 python -m http.server 8765
 # abra http://localhost:8765
 ```
 
-## 📬 Contato
+## Sobre
 
-- 💼 [LinkedIn](https://linkedin.com/in/jhon-e-martinez)
-- ⭐ [GitHub](https://github.com/jhondados)
-- ✉️ enriquecernadas2021@gmail.com
-
----
-
-**Tech Lead · GenAI Engineer · ML Engineer · Data Scientist** — Brasil 🇧🇷
+**Jhon Martinez · Engenheiro de IA & ML · SRE.** Currículo, artigos e trilhas em [jhonmartinez.com](https://jhonmartinez.com).
