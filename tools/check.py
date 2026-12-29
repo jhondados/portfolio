@@ -35,7 +35,7 @@ with sync_playwright() as p:
     for slug in slugs:
         errs = []
         for w, h in () if "--no-check" in sys.argv else ((1280, 900), (375, 812)):
-            pg = b.new_page(viewport={"width": w, "height": h})
+            pg = b.new_page(viewport={"width": w, "height": h}, reduced_motion=None if "--motion" in sys.argv else "reduce")
             pg.on("pageerror", lambda e: errs.append(f"erro {str(e)[:160]}"))
             pg.on("console", lambda m: m.type == "error" and errs.append(f"console {m.text[:120]}"))
             pg.goto(f"{base}/demos/{slug}/")
@@ -69,25 +69,32 @@ with sync_playwright() as p:
             pg.close()
         if shots and not errs:
             pg = b.new_page(viewport={"width": 1120, "height": 700}, device_scale_factor=2)
-            pg.goto(f"{base}/demos/{slug}/?shot&theme=dark")
+            pg.goto(f"{base}/demos/{slug}/?shot&theme=light")
             pg.wait_for_selector(".card svg,.card canvas")
             pg.wait_for_timeout(900)
             png = pg.screenshot()
             from io import BytesIO
 
-            from PIL import Image
+            from PIL import Image, ImageChops
 
             im, d = Image.open(BytesIO(png)).convert("RGB"), ROOT / "assets/previews"
-            im.resize((1600, 1000), Image.LANCZOS).save(d / f"{slug}.webp", quality=84, method=5)
+            im.resize((2000, 1250), Image.LANCZOS).save(d / f"{slug}.webp", quality=86, method=5)
             im.resize((1200, 750), Image.LANCZOS).save(d / f"{slug}.jpg", quality=82, optimize=True)
             pg.set_viewport_size({"width": 470, "height": 900})
             pg.add_style_tag(content="""svg text{display:none}svg[aria-label^=Fatura] text{display:inline}[clip-path] path[fill=none]{stroke-width:4.5px}.card pre{max-height:270px;overflow:hidden;font-size:15px}""")
             pg.wait_for_timeout(350)
             cd = pg.locator(".card").nth(CLOSE.get(slug, 1) - 1)
             im = Image.open(BytesIO(cd.locator("pre,canvas,svg").first.screenshot())).convert("RGB")
-            bg = Image.new("RGB", (640, 400), im.getpixel((1, im.height // 2)))
-            im.thumbnail((612, 372), Image.LANCZOS)
-            bg.paste(im, ((640 - im.width) // 2, (400 - im.height) // 2))
+            fundo = im.getpixel((1, im.height // 2))
+            if CLOSE.get(slug) != 0:  # corta a margem vazia para o desenho ocupar a miniatura
+                dif = ImageChops.difference(im, Image.new("RGB", im.size, fundo)).convert("L").point(lambda v: 255 * (v > 26))
+                x0, y0, x1, y1 = dif.getbbox() or (0, 0, *im.size)
+                im = im.crop((max(0, x0 - 16), max(0, y0 - 16), min(im.width, x1 + 16), min(im.height, y1 + 16)))
+                k = min(918 / im.width, 558 / im.height)
+                im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+            bg = Image.new("RGB", (960, 600), fundo)
+            im.thumbnail((918, 558), Image.LANCZOS)
+            bg.paste(im, ((960 - im.width) // 2, (600 - im.height) // 2))
             bg.save(d / f"{slug}-s.webp", quality=84, method=5)
             pg.close()
         bad += bool(errs)

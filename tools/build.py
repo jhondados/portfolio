@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent.parent
 SITE = "https://jhondados.github.io/portfolio"
 SHELL = """<!DOCTYPE html>
-<html lang="{lang}" data-theme="dark">
+<html lang="{lang}" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">

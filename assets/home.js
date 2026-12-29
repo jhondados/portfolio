@@ -17,7 +17,7 @@ let L=qs.get('lang')||get('jem_lang')||(navigator.language||'pt').slice(0,2);if(
 const stage=$('#stage'),svg=$('#stage svg'),peek=$('#peek'),msg=$('#msg'),q=$('#q'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,wide=matchMedia('(min-width:861px)');
 let moved=0,D,view=get('jem_view')||'map',area=-1,res=null,W=0,H=0;const el={};
 const themeText=()=>$('#th').textContent=T[L][root.dataset.theme==='dark'?'light':'dark'];
-root.dataset.theme=qs.get('theme')||get('jem_theme')||'dark';$('#th').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';put('jem_theme',root.dataset.theme);themeText();};
+root.dataset.theme=qs.get('theme')||get('jem_tema')||'light';$('#th').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';put('jem_tema',root.dataset.theme);themeText();};
 const isMap=()=>view==='map'&&wide.matches;
 
 function words(){root.lang=L==='pt'?'pt-BR':L;document.title=T[L].title;$$('[data-i]').forEach(e=>e.textContent=T[L][e.dataset.i]);q.placeholder=T[L].ph;$('.facts b').textContent=L==='en'?'0.992':'0,992';$$('.try button').forEach((b,i)=>b.textContent=T[L].ex[i]);$$('.who li').forEach((b,i)=>b.textContent=T[L].f[i]);$$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));themeText();
@@ -66,3 +66,8 @@ if(D){D.items.forEach(p=>{const e=$(`.t[data-s="${p.s}"]`);e._p=p;el[p.s]=e;e.ad
   stage.classList.add('map');if(isMap()&&!still){const w=stage.clientWidth;stage.classList.add('still');D.items.forEach(p=>set(el[p.s],w/2-40,250,80,''));void stage.offsetWidth;requestAnimationFrame(()=>requestAnimationFrame(update));}else update();
   if(!still)stage.addEventListener('pointermove',e=>{if(!isMap()||res||area>=0)return;const r=stage.getBoundingClientRect();stage.style.setProperty('--px',(-(e.clientX-r.left)/r.width+.5).toFixed(3));stage.style.setProperty('--py',(-(e.clientY-r.top)/r.height+.5).toFixed(3));});
   let rw=innerWidth,rt;addEventListener('resize',()=>{if(innerWidth===rw)return;rw=innerWidth;clearTimeout(rt);rt=setTimeout(update,120);});}
+
+// movimento: blocos entram ao rolar e os números sobem uma vez, terminando sempre no valor escrito na página
+$$('.t').forEach((e,i)=>e.style.setProperty('--o',i));
+if(!still&&'IntersectionObserver'in window){const up=b=>{const end=b.textContent,m=end.match(/^[\d.,]+/);if(!m)return;const p=/[.,]/.exec(m[0])?.[0],d=p?m[0].split(p)[1].length:0,v=+m[0].replace(',','.'),t0=performance.now();let was=end;const go=ts=>{if(b.textContent!==was)return;const k=Math.min(1,Math.max(0,(ts-t0)/1100)),x=(v*(1-(1-k)**3)).toFixed(d);b.textContent=was=k<1?end.replace(m[0],p?x.replace('.',p):x):end;if(k<1)requestAnimationFrame(go);};requestAnimationFrame(go);};
+  const io=new IntersectionObserver(es=>es.forEach(({isIntersecting:v,target:e})=>{if(!v)return;io.unobserve(e);e.classList.remove('pre');if(e.classList.contains('facts'))$$('b',e).forEach(up);}),{threshold:.1});$$('.sec>*').forEach(e=>{e.classList.add('pre');io.observe(e);});}

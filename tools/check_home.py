@@ -80,7 +80,7 @@ with sync_playwright() as p:
         errs += [f"{lang}: {x}" for x in pg.evaluate(OVER)]
     pg.locator("#th").click()
     pg.wait_for_timeout(300)
-    shot(pg, "home-en-light", full_page=True)
+    shot(pg, "home-en-dark", full_page=True)
     for w, h in ((1920, 1000), (1024, 768), (900, 1100)):
         pg.set_viewport_size({"width": w, "height": h})
         pg.wait_for_timeout(1200)
