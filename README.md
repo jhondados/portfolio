@@ -10,7 +10,7 @@
 
 | Área | Projetos | Exemplos |
 |---|---|---|
-| IA generativa e agentes | 12 | LangGraph, MCP, RAG, GraphRAG, defesa contra prompt injection |
+| IA generativa e agentes | 11 | LangGraph, MCP, RAG, GraphRAG, defesa contra prompt injection |
 | Classificação e diagnóstico | 8 | fraude, crédito, churn, exames, inspeção por imagem, rede neural |
 | Previsão e decisão | 9 | demanda, manutenção, rotas, preços, inferência causal |
 | SRE e operação | 4 | cluster Kubernetes ao vivo, falha em cascata, observabilidade, MLOps |
@@ -27,6 +27,8 @@ Cada projeto calcula seus resultados. Mude um controle, e os gráficos e a concl
 ## Rodar no seu computador
 
 ```bash
+git clone https://github.com/jhondados/portfolio.git
+cd portfolio
 python -m http.server 8765
 # abra http://localhost:8765
 ```
@@ -52,7 +54,13 @@ python tools/check.py fraude-pix-realtime
 - `demos/<projeto>/demo.js`: um projeto por arquivo.
 - `assets/lab.js`: os gráficos em SVG, sem biblioteca externa.
 - `assets/cluster.js` e `assets/cascata.js`: os simuladores dos projetos de SRE.
+- `assets/plus.js`: mapa, filtros, infográficos e o guia de teoria. O primeiro projeto completo é `demos/fraude-pix-realtime`.
 - `data/catalog.json`: nomes, textos e ligações dos projetos.
+- `data/historias.json`: por que as empresas precisam de cada projeto.
+
+## Licença
+
+O código usa a licença [MIT](LICENSE): você pode usar, modificar e distribuir, até em produto comercial, mantendo o aviso de autoria. O nome, a foto e a marca ia.on não fazem parte da licença.
 
 ## Contato
 

@@ -17,7 +17,7 @@ let L=qs.get('lang')||get('jem_lang')||(navigator.language||'pt').slice(0,2);if(
 const stage=$('#stage'),svg=$('#stage svg'),peek=$('#peek'),msg=$('#msg'),q=$('#q'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,wide=matchMedia('(min-width:861px)');
 let moved=0,D,view=get('jem_view')||'map',area=-1,res=null,W=0,H=0;const el={};
 const themeText=()=>$('#th').textContent=T[L][root.dataset.theme==='dark'?'light':'dark'];
-root.dataset.theme=qs.get('theme')||get('jem_tema')||'light';$('#th').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';put('jem_tema',root.dataset.theme);themeText();};
+root.dataset.theme=qs.get('theme')||get('tema_claro_v2')||'light';$('#th').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';put('tema_claro_v2',root.dataset.theme);themeText();};
 const isMap=()=>view==='map'&&wide.matches;
 
 function words(){root.lang=L==='pt'?'pt-BR':L;document.title=T[L].title;$$('[data-i]').forEach(e=>e.textContent=T[L][e.dataset.i]);q.placeholder=T[L].ph;$('.facts b').textContent=L==='en'?'0.992':'0,992';$$('.try button').forEach((b,i)=>b.textContent=T[L].ex[i]);$$('.who li').forEach((b,i)=>b.textContent=T[L].f[i]);$$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));themeText();

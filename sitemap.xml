@@ -2,67 +2,35 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://jhondados.github.io/portfolio/</loc></url>
   <url><loc>https://jhondados.github.io/portfolio/demos/langgraph-multi-agent-supervisor/</loc></url>
-  <url><loc>https://jhondados.github.io/portfolio/demos/langgraph-multi-agent-supervisor/en.html</loc></url>
   <url><loc>https://jhondados.github.io/portfolio/demos/mcp-server-inspector/</loc></url>
-  <url><loc>https://jhondados.github.io/portfolio/demos/mcp-server-inspector/en.html</loc></url>
   <url><loc>https://jhondados.github.io/portfolio/demos/agentic-rag-system/</loc></url>
-  <url><loc>https://jhondados.github.io/portfolio/demos/agentic-rag-system/en.html</loc></url>
   <url><loc>https://jhondados.github.io/portfolio/demos/rag-evaluation-framework/</loc></url>
-  <url><loc>https://jhondados.github.io/portfolio/demos/rag-evaluation-framework/en.html</loc></url>
   <url><loc>https://jhondados.github.io/portfolio/demos/graphrag-enterprise/</loc></url>
-  <url><loc>https://jhondados.github.io/portfolio/demos/graphrag-enterprise/en.html</loc></url>
   <url><loc>https://jhondados.github.io/portfolio/demos/neural-search-engine/</loc></url>
-  <url><loc>https://jhondados.github.io/portfolio/demos/neural-search-engine/en.html</loc></url>
   <url><loc>https://jhondados.github.io/portfolio/demos/vector-database-benchmark/</loc></url>
-  <url><loc>https://jhondados.github.io/portfolio/demos/vector-database-benchmark/en.html</loc></url>
   <url><loc>https://jhondados.github.io/portfolio/demos/llm-document-intelligence/</loc></url>
-  <url><loc>https://jhondados.github.io/portfolio/demos/llm-document-intelligence/en.html</loc></url>
   <url><loc>https://jhondados.github.io/portfolio/demos/retrieval-augmented-sql/</loc></url>
-  <url><loc>https://jhondados.github.io/portfolio/demos/retrieval-augmented-sql/en.html</loc></url>
   <url><loc>https://jhondados.github.io/portfolio/demos/llm-router-gateway/</loc></url>
-  <url><loc>https://jhondados.github.io/portfolio/demos/llm-router-gateway/en.html</loc></url>
   <url><loc>https://jhondados.github.io/portfolio/demos/llm-observability-platform/</loc></url>
-  <url><loc>https://jhondados.github.io/portfolio/demos/llm-observability-platform/en.html</loc></url>
   <url><loc>https://jhondados.github.io/portfolio/demos/llm-security-red-teaming/</loc></url>
-  <url><loc>https://jhondados.github.io/portfolio/demos/llm-security-red-teaming/en.html</loc></url>
   <url><loc>https://jhondados.github.io/portfolio/demos/fraude-pix-realtime/</loc></url>
-  <url><loc>https://jhondados.github.io/portfolio/demos/fraude-pix-realtime/en.html</loc></url>
   <url><loc>https://jhondados.github.io/portfolio/demos/credit-score-explicavel/</loc></url>
-  <url><loc>https://jhondados.github.io/portfolio/demos/credit-score-explicavel/en.html</loc></url>
   <url><loc>https://jhondados.github.io/portfolio/demos/ai-customer-churn-predictor/</loc></url>
-  <url><loc>https://jhondados.github.io/portfolio/demos/ai-customer-churn-predictor/en.html</loc></url>
   <url><loc>https://jhondados.github.io/portfolio/demos/saude-deteccao-doencas-imagem/</loc></url>
-  <url><loc>https://jhondados.github.io/portfolio/demos/saude-deteccao-doencas-imagem/en.html</loc></url>
   <url><loc>https://jhondados.github.io/portfolio/demos/computer-vision-quality-control/</loc></url>
-  <url><loc>https://jhondados.github.io/portfolio/demos/computer-vision-quality-control/en.html</loc></url>
   <url><loc>https://jhondados.github.io/portfolio/demos/rede-neural-digitos/</loc></url>
-  <url><loc>https://jhondados.github.io/portfolio/demos/rede-neural-digitos/en.html</loc></url>
   <url><loc>https://jhondados.github.io/portfolio/demos/nlp-portuguese-enterprise/</loc></url>
-  <url><loc>https://jhondados.github.io/portfolio/demos/nlp-portuguese-enterprise/en.html</loc></url>
   <url><loc>https://jhondados.github.io/portfolio/demos/aml-graph-detection/</loc></url>
-  <url><loc>https://jhondados.github.io/portfolio/demos/aml-graph-detection/en.html</loc></url>
   <url><loc>https://jhondados.github.io/portfolio/demos/previsao-demanda-estoque/</loc></url>
-  <url><loc>https://jhondados.github.io/portfolio/demos/previsao-demanda-estoque/en.html</loc></url>
   <url><loc>https://jhondados.github.io/portfolio/demos/manutencao-preditiva-frota/</loc></url>
-  <url><loc>https://jhondados.github.io/portfolio/demos/manutencao-preditiva-frota/en.html</loc></url>
   <url><loc>https://jhondados.github.io/portfolio/demos/segmentacao-rfm/</loc></url>
-  <url><loc>https://jhondados.github.io/portfolio/demos/segmentacao-rfm/en.html</loc></url>
   <url><loc>https://jhondados.github.io/portfolio/demos/recomendacao-produtos/</loc></url>
-  <url><loc>https://jhondados.github.io/portfolio/demos/recomendacao-produtos/en.html</loc></url>
   <url><loc>https://jhondados.github.io/portfolio/demos/media-mix-modeling/</loc></url>
-  <url><loc>https://jhondados.github.io/portfolio/demos/media-mix-modeling/en.html</loc></url>
   <url><loc>https://jhondados.github.io/portfolio/demos/ab-test-bayesiano/</loc></url>
-  <url><loc>https://jhondados.github.io/portfolio/demos/ab-test-bayesiano/en.html</loc></url>
   <url><loc>https://jhondados.github.io/portfolio/demos/causal-ml-platform/</loc></url>
-  <url><loc>https://jhondados.github.io/portfolio/demos/causal-ml-platform/en.html</loc></url>
   <url><loc>https://jhondados.github.io/portfolio/demos/varejo-precificacao-dinamica/</loc></url>
-  <url><loc>https://jhondados.github.io/portfolio/demos/varejo-precificacao-dinamica/en.html</loc></url>
   <url><loc>https://jhondados.github.io/portfolio/demos/otimizacao-last-mile/</loc></url>
-  <url><loc>https://jhondados.github.io/portfolio/demos/otimizacao-last-mile/en.html</loc></url>
   <url><loc>https://jhondados.github.io/portfolio/demos/mlops-platform-gcp/</loc></url>
-  <url><loc>https://jhondados.github.io/portfolio/demos/mlops-platform-gcp/en.html</loc></url>
   <url><loc>https://jhondados.github.io/portfolio/demos/sre-cluster-ao-vivo/</loc></url>
-  <url><loc>https://jhondados.github.io/portfolio/demos/sre-cluster-ao-vivo/en.html</loc></url>
   <url><loc>https://jhondados.github.io/portfolio/demos/sre-falha-em-cascata/</loc></url>
-  <url><loc>https://jhondados.github.io/portfolio/demos/sre-falha-em-cascata/en.html</loc></url>
 </urlset>
