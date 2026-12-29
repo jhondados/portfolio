@@ -1,24 +1,57 @@
-# Jhon Martinez · Portfólio de demos de IA
+# Jhon Martinez · 30 projetos de IA rodando no navegador
 
-**221 demos de estudo de IA aplicada**, para testar no navegador: RAG, agentes, Machine Learning, MLOps, visão computacional, NLP, dados e SRE.
+**[Abrir o mapa de projetos](https://jhondados.github.io/portfolio/)**. Escreva um problema, como "reduzir fraude", e o mapa traz os projetos mais próximos.
 
-🔗 **Ao vivo:** https://jhondados.github.io/portfolio/
+![Mapa com os 30 projetos](assets/previews/home.jpg)
 
-> Todas as demos usam **dados simulados**. Servem para mostrar ideias de arquitetura e interação, não resultados de clientes.
-> Os projetos completos, com código, testes e CI, ficam fixados no perfil: [github.com/jhondados](https://github.com/jhondados).
+*English: 30 AI projects that run in your browser. The home page is available in English and Spanish, and the projects are in Portuguese.*
 
-## Estrutura
+## O que há aqui
 
-- `index.html`: o portfólio, em React 18 + Tailwind, num arquivo só, sem build.
-- `demos/<projeto>/index.html`: cada demo, servida em `jhondados.github.io/portfolio/demos/<projeto>/`.
+| Área | Projetos | Exemplos |
+|---|---|---|
+| IA generativa e agentes | 12 | LangGraph, MCP, RAG, GraphRAG, defesa contra prompt injection |
+| Classificação e diagnóstico | 8 | fraude, crédito, churn, exames, inspeção por imagem, rede neural |
+| Previsão e decisão | 10 | demanda, manutenção, rotas, preços, inferência causal, MLOps |
 
-## Rodar localmente
+Cada projeto calcula seus resultados. Mude um controle, e os gráficos e a conclusão mudam junto. No fim de cada página estão o método e os limites.
+
+## De onde vêm os números
+
+- **Dados reais:** exames de mama (Breast Cancer Wisconsin) e dígitos escritos à mão, dois conjuntos públicos da UCI distribuídos com o scikit-learn.
+- **Dados simulados:** todos os outros. Cada página avisa.
+- **Modelos treinados em Python:** os scripts estão em `models/`, e os resultados em `data/`. A inferência roda no navegador.
+- **Execuções gravadas:** os agentes com LangGraph e o servidor MCP usam os pacotes oficiais. Os agentes seguem regras fixas, sem modelo de linguagem.
+
+## Rodar no seu computador
 
 ```bash
 python -m http.server 8765
 # abra http://localhost:8765
 ```
 
-## Sobre
+Para treinar os modelos de novo:
 
-**Jhon Martinez · Engenheiro de IA & ML · SRE.** Currículo, artigos e trilhas em [jhonmartinez.com](https://jhonmartinez.com).
+```bash
+pip install -r models/requirements.txt
+python models/train.py fraude
+```
+
+Para testar as páginas (usa Playwright e o Edge):
+
+```bash
+python tools/build.py
+python tools/check_home.py
+python tools/check.py fraude-pix-realtime
+```
+
+## Estrutura
+
+- `index.html` e `assets/home.js`: o mapa e a busca.
+- `demos/<projeto>/demo.js`: um projeto por arquivo.
+- `assets/lab.js`: os gráficos em SVG, sem biblioteca externa.
+- `data/catalog.json`: nomes, textos e ligações dos projetos.
+
+## Contato
+
+[LinkedIn](https://linkedin.com/in/jhon-e-martinez) · [jhonmartinez.com](https://jhonmartinez.com) · [GitHub](https://github.com/jhondados)

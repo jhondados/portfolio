@@ -1,0 +1,15 @@
+import {page,kpis,card,table,bars,load,h,num,say,esc,C,quant,box,seg,ctl} from '../../assets/lab.js';
+page({title:'Inspetor de um servidor MCP',lead:'O Model Context Protocol liga modelos de IA a ferramentas e dados. Aqui você abre cada mensagem trocada entre um cliente e um servidor de verdade.',
+tags:['Model Context Protocol','JSON-RPC','Python','SDK mcp 2.4'],
+how:['O servidor foi escrito com o SDK oficial em Python e expõe 2 ferramentas, 1 recurso e 1 prompt.','Um cliente abriu a sessão por stdio e gravou as mensagens que você vê, sem edição.','O SDK cria o esquema de cada ferramenta a partir dos tipos do Python e recusa argumentos inválidos.'],
+limits:['A página reproduz uma sessão gravada. Ela não se conecta a um servidor ao vivo.','A loja e os produtos são fictícios.','Os tempos são de uma execução local, sem rede.'],code:'models/mcp_server.py'});
+const D=await load('../../data/mcp.json'),bad=e=>!!(e.response?.error||e.response?.result?.isError),req=D.filter(e=>e.response),ms=req.map(e=>e.ms);
+kpis([['Mensagens na sessão',num(D.length+req.length)],['Chamadas de ferramenta',num(D.filter(e=>e.request.method==='tools/call').length)],['Erros tratados',num(D.filter(bad).length),'o servidor continuou no ar'],['Tempo mediano',num(quant(ms.slice(1),.5),1)+' ms','abertura da sessão: '+num(ms[0]/1000,1)+' s']]);
+const L=card('Sessão','Escolha uma etapa para ver a mensagem.',5),M=card('Mensagem','',7),T=card('Ferramentas que o modelo enxerga','É com este texto e estes tipos que um LLM decide o que chamar.',6),B=card('Tempo de cada chamada','Sem a abertura da sessão, que inclui iniciar o processo do servidor.',6);
+let side='response',cur=5;const c=ctl(M),sg=seg(c,{options:[['request','Pedido'],['response','Resposta']],value:side,on:v=>{side=v;show(cur);}}),pre=h('pre');M.append(pre);const why=box(M);
+function show(i){cur=i;const e=D[i];M.sub(`${e.label} · ${e.request.method}`);pre.textContent=JSON.stringify(e[side]||'Uma notificação não tem resposta.',null,2);
+  say(why,bad(e)?'<b>Erro controlado.</b> O servidor devolve o erro como resultado, e o modelo pode corrigir o pedido e tentar de novo.':e.request.method==='tools/list'?'<b>Descoberta.</b> O cliente não precisa conhecer as ferramentas antes: o servidor descreve cada uma.':e.request.method==='tools/call'?'<b>Chamada válida.</b> O resultado volta em texto e, quando há esquema, também em dados estruturados.':'<b>Protocolo.</b> Todas as mensagens seguem o JSON-RPC 2.0.');}
+table(L,['Etapa','Método','Resultado'],D.map(e=>[e.label,e.request.method,h('span',{class:'pill '+(bad(e)?'bad':e.response?'good':'')},bad(e)?'Erro':e.response?'OK':'Aviso')]),show);show(cur);L.querySelectorAll('tbody tr')[cur].classList.add('on');
+const tools=D.find(e=>e.request.method==='tools/list').response.result.tools;
+table(T,['Ferramenta','Descrição','Argumentos'],tools.map(t=>[t.name,t.description,Object.entries(t.inputSchema.properties).map(([k,v])=>`${k}: ${v.type}`).join(', ')]));
+bars(B,{items:req.slice(1).map(e=>({label:e.label,value:e.ms,color:bad(e)?C(8):C(1),note:e.request.method})),fmt:v=>num(v,1)+' ms',unit:'Tempo',rh:26});
