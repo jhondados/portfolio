@@ -1,10 +1,10 @@
-# Jhon Martinez · 30 projetos de IA rodando no navegador
+# Jhon Martinez · 32 projetos de IA e SRE rodando no navegador
 
 **[Abrir o mapa de projetos](https://jhondados.github.io/portfolio/)**. Escreva um problema, como "reduzir fraude", e o mapa traz os projetos mais próximos.
 
-![Mapa com os 30 projetos](assets/previews/home.jpg)
+![Mapa com os 32 projetos](assets/previews/home.jpg)
 
-*English: 30 AI projects that run in your browser. The home page is available in English and Spanish, and the projects are in Portuguese.*
+*English: 32 AI and SRE projects that run in your browser. The home page is available in English and Spanish, and the projects are in Portuguese.*
 
 ## O que há aqui
 
@@ -12,9 +12,10 @@
 |---|---|---|
 | IA generativa e agentes | 12 | LangGraph, MCP, RAG, GraphRAG, defesa contra prompt injection |
 | Classificação e diagnóstico | 8 | fraude, crédito, churn, exames, inspeção por imagem, rede neural |
-| Previsão e decisão | 10 | demanda, manutenção, rotas, preços, inferência causal, MLOps |
+| Previsão e decisão | 9 | demanda, manutenção, rotas, preços, inferência causal |
+| SRE e operação | 4 | cluster Kubernetes ao vivo, falha em cascata, observabilidade, MLOps |
 
-Cada projeto calcula seus resultados. Mude um controle, e os gráficos e a conclusão mudam junto. No fim de cada página estão o método e os limites.
+Cada projeto calcula seus resultados. Mude um controle, e os gráficos e a conclusão mudam junto. Além do painel, há análises próprias, a conta do impacto no negócio e o desenho de como ficaria em produção. No fim de cada página estão o método e os limites.
 
 ## De onde vêm os números
 
@@ -50,6 +51,7 @@ python tools/check.py fraude-pix-realtime
 - `index.html` e `assets/home.js`: o mapa e a busca.
 - `demos/<projeto>/demo.js`: um projeto por arquivo.
 - `assets/lab.js`: os gráficos em SVG, sem biblioteca externa.
+- `assets/cluster.js` e `assets/cascata.js`: os simuladores dos projetos de SRE.
 - `data/catalog.json`: nomes, textos e ligações dos projetos.
 
 ## Contato

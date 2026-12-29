@@ -2,6 +2,7 @@
 import json
 import sys
 import threading
+import time
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -26,7 +27,7 @@ slugs = args or sorted(p.parent.name for p in ROOT.glob("demos/*/demo.js"))
 CLOSE = {p["s"]: p.get("v", 1) for p in json.loads((ROOT / "data/catalog.json").read_text(encoding="utf-8"))["items"]}
 PROBE = """() => { const t=document.body.innerText, o=[]; if(/NaN|undefined|Infinity|\\[object/.test(t)) o.push('texto: '+t.match(/.{0,40}(NaN|undefined|Infinity|\\[object).{0,30}/)[0]);
  document.querySelectorAll('svg *').forEach(e=>{for(const a of e.attributes) if(/NaN|undefined|Infinity/.test(a.value)&&o.length<4) o.push('svg '+e.tagName+' '+a.name);});
- if(document.documentElement.scrollWidth>innerWidth+1) o.push('rolagem lateral '+document.documentElement.scrollWidth); if(!document.querySelector('.card svg,.card canvas')) o.push('sem gráfico'); return o; }"""
+ if(document.documentElement.scrollWidth>innerWidth+1) o.push('rolagem lateral '+document.documentElement.scrollWidth); if(!document.querySelector('.card svg,.card canvas,.card .flow')) o.push('sem gráfico'); return o; }"""
 CLIP = """() => { let o=[]; document.querySelectorAll('.card svg text').forEach(t=>{const s=t.closest('svg').getBoundingClientRect(),r=t.getBoundingClientRect(); if(r.width&&(r.left<s.left-3||r.right>s.right+3)) o.push(t.textContent.slice(0,24));}); return [...new Set(o)].slice(0,5); }"""
 bad = 0
 with sync_playwright() as p:
@@ -48,14 +49,21 @@ with sync_playwright() as p:
             errs += [f"{w}px {x}" for x in pg.evaluate(PROBE)] + [f"{w}px cortado: {x}" for x in pg.evaluate(CLIP)]
             if out:
                 pg.screenshot(path=f"{out}/{slug}-{w}.png", full_page=True)
+            for k in range(1, pg.locator(".tabs button").count()):  # abas calculadas ao abrir
+                t0 = time.time()
+                pg.locator(".tabs button").nth(k).click()
+                pg.wait_for_timeout(250)
+                if time.time() - t0 > 4.5:
+                    errs.append(f"{w}px aba {k + 1} demorou {time.time() - t0:.1f} s")
+                errs += [f"{w}px aba {k + 1}: {x}" for x in pg.evaluate(PROBE)] + [f"{w}px aba {k + 1} cortado: {x}" for x in pg.evaluate(CLIP)]
+                if out:
+                    pg.screenshot(path=f"{out}/{slug}-{w}-{k + 1}.png", full_page=True)
             if w == 1280:
                 pg.evaluate("""() => { document.querySelectorAll('input[type=range]').forEach(i=>{for(const v of [i.min,i.max]){i.value=v;i.dispatchEvent(new Event('input'));}});
                   document.querySelectorAll('select').forEach(s=>{[...s.options].forEach((_,k)=>{s.selectedIndex=k;s.dispatchEvent(new Event('change'));});}); }""")
-                for i in range(min(14, pg.locator(".card button:visible, tr.go").count())):
-                    try:
-                        pg.locator(".card button:visible, tr.go").nth(i).click(timeout=600)
-                    except Exception:
-                        pass
+                for i in range(pg.locator(".tabs button").count() or 1):  # todos os botões visíveis de cada aba
+                    pg.evaluate("""async i => { const t=document.querySelectorAll('.tabs button')[i]; t&&t.click(); await new Promise(r=>setTimeout(r,60));
+                      for(const b of [...document.querySelectorAll('.card button, tr.go')].filter(b=>b.offsetParent).slice(0,40)){ if(b.isConnected)b.click(); await new Promise(r=>setTimeout(r,8)); } }""", i)
                 pg.wait_for_timeout(300)
                 errs += [f"após clicar: {x}" for x in pg.evaluate(PROBE) if x != "sem gráfico"]
             pg.close()

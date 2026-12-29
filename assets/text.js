@@ -1,8 +1,11 @@
-// Funções de texto em português: termos, BM25, TF-IDF, LSA e regressão logística, tudo no navegador.
-import {norm,rng,sig,sum} from './lab.js';
+// Funções de texto em português e inglês: termos, BM25, TF-IDF, LSA e regressão logística, tudo no navegador.
+import {norm,rng,sig,sum,EN} from './lab.js';
+export const lang={en:EN};
 const STOP=new Set('a o as os um uma uns umas de do da dos das em no na nos nas por para pra com sem e ou que se ao aos eu voce me meu minha meus minhas seu sua seus suas ele ela isso este esta esse essa foi ser sao era tem ter ja mais muito como quando qual quais onde quem sobre ate entre depois antes pelo pela pelos pelas esta estou so nao'.split(' '));
 const stem=w=>{if(w.length<5)return w;for(const[a,b]of[['coes','c'],['cao','c'],['mentos',''],['mento',''],['ados','a'],['adas','a'],['ado','a'],['ada','a'],['ando','a'],['aram','a'],['ido','i'],['ida','i'],['ar','a'],['er','e'],['ir','i'],['ns','m'],['es',''],['s',''],['ei','a'],['ou','a']])if(w.endsWith(a)&&w.length-a.length>=3)return(w.slice(0,-a.length)+b).replace(/[aeio]$/,'');return w.replace(/[aeio]$/,'');};
-export const terms=t=>(norm(t).match(/[a-z0-9]+/g)||[]).filter(w=>!STOP.has(w)&&w.length>1).map(stem);
+const STOPE=new Set('a an the of to in on at for from by with without and or if is are was were be been am i me my mine we our us you your it its this that these those do does did done can could will would should have has had how what when where which who why not no but so than then there here about after before until up down out'.split(' '));
+const stemE=w=>{if(w.length<4)return w;for(const[a,b]of[['ies','y'],['sses','ss'],['ments',''],['ment',''],['ations',''],['ation',''],['ings',''],['ing',''],['ers','er'],['ed',''],['es',''],['ly',''],['s','']])if(w.endsWith(a)&&w.length-a.length>=3&&!w.endsWith('ss')){w=w.slice(0,-a.length)+b;break;}return w.replace(/e$/,'').replace(/([bdgmnprt])\1$/,'$1');};
+export const terms=t=>(norm(t).match(/[a-z0-9]+/g)||[]).filter(w=>!(lang.en?STOPE:STOP).has(w)&&w.length>1).map(lang.en?stemE:stem);
 export const grams=(t,n=3)=>{const q=' '+(norm(t).match(/[a-z0-9]+/g)||[]).join(' ')+' ',o=[];for(let i=0;i+n<=q.length;i++)o.push(q.slice(i,i+n));return o;};
 export const count=a=>{const m=new Map();a.forEach(x=>m.set(x,(m.get(x)||0)+1));return m;};
 export function bm25(docs,tok=terms){const T=docs.map(d=>count(tok(d))),L=T.map(m=>sum([...m.values()])),avg=sum(L)/L.length,df=new Map();T.forEach(m=>m.forEach((_,k)=>df.set(k,(df.get(k)||0)+1)));

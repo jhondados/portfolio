@@ -8,6 +8,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).parent.parent
+N = len(list(ROOT.glob("demos/*/demo.js")))
 
 
 class Quiet(SimpleHTTPRequestHandler):
@@ -46,7 +47,7 @@ with sync_playwright() as p:
     pg = page(1440, 900)
     pg.goto(base)
     pg.wait_for_timeout(1500)
-    ok(pg.locator(".map .t").count() == 30, "mapa sem 30 projetos")
+    ok(pg.locator(".map .t").count() == N, "mapa sem todos os projetos")
     errs += pg.evaluate(OVER)
     shot(pg, "home")
     pg.hover('.t[data-s="fraude-pix-realtime"]')
@@ -63,7 +64,7 @@ with sync_playwright() as p:
     pg.fill("#q", "xyzxyz")
     pg.wait_for_timeout(300)
     ok("Nada" in pg.inner_text("#msg"), "sem aviso de busca vazia")
-    for i in (1, 2, 3):
+    for i in (1, 2, 3, 4):
         pg.locator(".fl button").nth(i).click()
         pg.wait_for_timeout(1000)
         errs += [f"área {i}: {x}" for x in pg.evaluate(OVER)]
@@ -71,7 +72,7 @@ with sync_playwright() as p:
     pg.locator('[data-v="list"]').click()
     pg.keyboard.press("Escape")
     pg.wait_for_timeout(300)
-    ok(pg.locator(".lst .t:visible").count() == 30, "lista sem 30 projetos")
+    ok(pg.locator(".lst .t:visible").count() == N, "lista sem todos os projetos")
     pg.locator('[data-v="map"]').click()
     for lang in ("es", "en"):
         pg.locator(f'[data-l="{lang}"]').click()
@@ -105,7 +106,7 @@ with sync_playwright() as p:
     pg.wait_for_timeout(500)
     ok(pg.locator(".more li").count() == 3, "sem projetos ligados")
     pg.locator(".all").click()
-    ok(pg.locator(".menu li").count() == 30, "menu sem 30 projetos")
+    ok(pg.locator(".menu li").count() == N, "menu sem todos os projetos")
     shot(pg, "menu")
     pg.fill(".menu input", "hospital")
     pg.press(".menu input", "Enter")
