@@ -1,5 +1,6 @@
 // Base comum das demos: gráficos em SVG, controles e formatação. Sem dependências.
 import {divulga} from './divulga.js';
+import {indicadores} from './indicadores.js';
 const NS='http://www.w3.org/2000/svg',$root=document.documentElement;
 // demos/<projeto>/index.html é em português e en.html, em inglês; textos comuns saem de tr(pt,en)
 export const EN=$root.lang.startsWith('en'),tr=(pt,en)=>EN?en:pt;const LOC=tr('pt-BR','en-US');
@@ -74,11 +75,11 @@ export function prod({intro,stages,watch,choices}){tab(tr('Em produção','In pr
   stages.forEach(col=>f.append(h('div',{class:'col'},col.map(x=>{const b=h('button',{type:'button','aria-pressed':'false'},h('b',{},x[0]),h('small',{},x[1]));b.onclick=()=>show(x,b);b._x=x;bs.push(b);return b;}))));show(bs[0]._x,bs[0]);
   table(box(W,'tw'),[tr('Medida','Metric'),tr('Limite','Limit'),tr('Ação','Action')],watch);table(box(D,'tw'),[tr('Escolha','Choice'),tr('Em vez de','Instead of'),tr('Por quê','Why')],choices);});}
 // explicação de cada número e gráfico: título -> {o: o que é, p: para que serve, c: como se calcula, l: como ler}
-const EXP={};export const explica=o=>Object.assign(EXP,o);let pop,popB;
+const EXP=EN?{}:indicadores(location.pathname.split('/').filter(p=>p&&!/\.html$/.test(p)).pop());export const explica=o=>Object.assign(EXP,o);let pop,popB;
 const closePop=()=>{if(!pop||pop.hidden)return;pop.hidden=true;popB?.setAttribute('aria-expanded','false');popB=null;};
 function openPop(b,k){const e=EXP[k],v=x=>typeof x==='function'?x():x;if(!pop){pop=h('div',{class:'pop',role:'dialog',id:'pop',hidden:true});document.body.append(pop);addEventListener('pointerdown',ev=>{if(!pop.contains(ev.target)&&!ev.target.closest?.('.i'))closePop();});addEventListener('keydown',ev=>{if(ev.key==='Escape')closePop();});addEventListener('scroll',closePop,{passive:true});}
   pop.setAttribute('aria-label',k);pop.innerHTML=`<b class="pt">${esc(k)}</b><dl>${[['o',tr('O que é','What it is')],['p',tr('Para que serve','What it is for')],['c',tr('Como se calcula','How it is calculated')],['l',tr('Como ler','How to read it')]].filter(([q])=>e[q]).map(([q,n])=>`<div class="p${q}"><dt>${n}</dt><dd>${v(e[q])}</dd></div>`).join('')}</dl>`;
-  pop.hidden=false;popB=b;b.setAttribute('aria-expanded','true');const r=b.getBoundingClientRect(),w=pop.offsetWidth,H=pop.offsetHeight;pop.style.left=clamp(r.left+r.width/2-w/2,10,innerWidth-w-10)+'px';pop.style.top=(r.bottom+H+14<innerHeight?r.bottom+9:Math.max(10,r.top-H-9))+'px';}
+  hideTip();pop.hidden=false;popB=b;b.setAttribute('aria-expanded','true');const r=b.getBoundingClientRect(),w=pop.offsetWidth,H=pop.offsetHeight;pop.style.left=clamp(r.left+r.width/2-w/2,10,innerWidth-w-10)+'px';pop.style.top=(r.bottom+H+14<innerHeight?r.bottom+9:Math.max(10,r.top-H-9))+'px';}
 const info=k=>{if(!EXP[k])return null;const b=h('button',{class:'i',type:'button','aria-label':tr('Explicar: ','Explain: ')+k,'aria-expanded':'false'},'i');b.onclick=ev=>{ev.stopPropagation();popB===b?closePop():openPop(b,k);};return b;};
 export const kpis=list=>{const first=!kbox.childNodes.length;kbox.classList.toggle('live',!first);kbox.replaceChildren(...list.map(kpi));if(first&&!calm)kbox.querySelectorAll('b').forEach(b=>countUp(b,b.textContent));};
 export function card(title,sub,span=6){const body=h('div',{class:'body'}),btn=h('button',{class:'link',type:'button',hidden:true},tr('Ver tabela','View table')),p=h('p',{},sub||''),t=h('div',{class:'tw scroll',hidden:true});
@@ -103,7 +104,7 @@ export function btn(el,t,on,alt){const b=h('button',{class:'btn'+(alt?' alt':'')
 // ---------- tooltip ----------
 // Um só padrão para todos os gráficos: gráfico, nome, valor, comparação e leitura. No celular, abre com um toque e fecha ao tocar fora.
 let tocou=false;
-export function showTip(ev,html){const cd=ev.target?.closest?.('.card,.fig')?.querySelector('h2,h3,.ft'),de=cd?[...cd.childNodes].filter(n=>n.nodeType===3).map(n=>n.data).join('').trim():'';
+export function showTip(ev,html){if(pop&&!pop.hidden)return;const cd=ev.target?.closest?.('.card,.fig')?.querySelector('h2,h3,.ft'),de=cd?[...cd.childNodes].filter(n=>n.nodeType===3).map(n=>n.data).join('').trim():'';
   tip.innerHTML=(de?`<small class="de">${esc(de)}</small>`:'')+html;tip.style.opacity=1;tocou=ev.pointerType==='touch';const r=tip.getBoundingClientRect(),g=tocou?22:16;let x=ev.clientX+g,y=ev.clientY+g;if(tocou){x=ev.clientX-r.width/2;y=ev.clientY-r.height-g;if(y<8)y=ev.clientY+g+10;}else{if(x+r.width>innerWidth-8)x=ev.clientX-r.width-g;if(y+r.height>innerHeight-8)y=ev.clientY-r.height-g;}tip.style.left=clamp(x,8,Math.max(8,innerWidth-r.width-8))+'px';tip.style.top=clamp(y,8,Math.max(8,innerHeight-r.height-8))+'px';}
 export const hideTip=()=>{tip.style.opacity=0;tocou=false;};
 addEventListener('pointerdown',ev=>{if(tocou&&!ev.target.closest?.('.hit'))hideTip();},true);addEventListener('scroll',()=>{if(tocou)hideTip();},{passive:true});
