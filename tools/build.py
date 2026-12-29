@@ -120,10 +120,13 @@ def shell(folder, slug, js, en):
     (folder / ("en.html" if en else "index.html")).write_text(SHELL.format(alt=ALT.format(site=SITE, slug=slug) if INGLES else "", story=story(slug, en), ld=ld(slug, *raw, url, en), title=title, lead=lead, slug=slug, site=SITE, url=url, lang="en" if en else "pt-BR", img="-en" if en else "", js="demo.en.js" if en else "demo.js", nojs="This demo needs JavaScript." if en else "Esta demo precisa de JavaScript."), encoding="utf-8", newline="\n")
 
 
+LER = json.loads((ROOT / "data/leituras.json").read_text(encoding="utf-8"))
+
+
 def tile(p):
     name, line = (html.escape(x) for x in p["pt"])
-    return (f'<a class="t a{p["a"]}" href="demos/{p["s"]}/" data-s="{p["s"]}"><img src="assets/previews/{p["s"]}-s.webp" alt="" width="480" height="300" loading="lazy">'
-            f'<span class="n"><b>{name}</b><i>{line}</i></span></a>')
+    return (f'<a class="t a{p["a"]}" href="demos/{p["s"]}/" data-s="{p["s"]}"><img src="assets/previews/{p["s"]}-r.webp" alt="{html.escape(LER[p["s"]]["pt"][0])}" width="480" height="360" loading="lazy">'
+            f'<span class="n"><b>{name}</b><i>{line}</i><em><strong>Como ler:</strong> <span>{html.escape(LER[p["s"]]["pt"][1])}</span></em></span></a>')
 
 
 if __name__ == "__main__":
