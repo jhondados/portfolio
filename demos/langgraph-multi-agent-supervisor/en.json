@@ -1,0 +1,213 @@
+{
+ "code": [
+  [
+   "data/agentes.json",
+   "data/agentes.en.json"
+  ]
+ ],
+ "text": {
+  "'Time de agentes com LangGraph'": "'A team of agents with LangGraph'",
+  "'Um supervisor divide o pedido entre agentes especializados. Veja cada passo, o estado que eles compartilham e o momento em que uma pessoa decide.'": "'A supervisor splits the request among specialized agents. See each step, the state they share and the moment when a person decides.'",
+  "'LangGraph'": "'LangGraph'",
+  "'Python'": "'Python'",
+  "'Checkpoints'": "'Checkpoints'",
+  "'Aprovação humana'": "'Human approval'",
+  "'O grafo foi executado em Python com o LangGraph 1.3. Esta página reproduz a gravação passo a passo.'": "'The graph was run in Python with LangGraph 1.3. This page replays the recording step by step.'",
+  "'Reembolsos acima de R$ 500 param o grafo com interrupt() e só seguem após a decisão de uma pessoa.'": "'Refunds above R$ 500 stop the graph with interrupt() and only continue after a person decides.'",
+  "'O revisor devolve a resposta quando ela não cita a política.'": "'The reviewer sends the answer back when it does not cite the policy.'",
+  "'Uma falha da base de vendas foi simulada para mostrar a nova tentativa.'": "'A failure of the sales database was simulated to show the retry.'",
+  "'Os agentes seguem regras fixas, sem modelo de linguagem, para que a execução se repita igual.'": "'The agents follow fixed rules, with no language model, so that every run repeats exactly.'",
+  "'Por isso os tempos medem só o grafo, não o custo de um LLM.'": "'For that reason the times measure only the graph, not the cost of an LLM.'",
+  "'Clientes, pedidos e vendas são fictícios.'": "'Customers, orders and sales are fictional.'",
+  "'Supervisor'": "'Supervisor'",
+  "'Pedidos'": "'Orders'",
+  "'Políticas'": "'Policies'",
+  "'Vendas'": "'Sales'",
+  "'Financeiro'": "'Finance'",
+  "'Redator'": "'Writer'",
+  "'Revisor'": "'Reviewer'",
+  "'Pessoa'": "'Person'",
+  "'Fluxo entre os agentes'": "'Flow between the agents'",
+  "'O caminho destacado é o passo atual.'": "'The highlighted path is the current step.'",
+  "'O que aconteceu'": "'What happened'",
+  "'Estado compartilhado'": "'Shared state'",
+  "'O que o LangGraph guarda em cada checkpoint.'": "'What LangGraph saves at each checkpoint.'",
+  "'Passos por agente'": "'Steps per agent'",
+  "'Quantas vezes cada agente trabalhou neste pedido.'": "'How many times each agent worked on this request.'",
+  "'Pedido do cliente'": "'Customer request'",
+  "'Executar'": "'Run'",
+  "'Próximo passo'": "'Next step'",
+  "'Plano: '": "'Plan: '",
+  "'Falta citar a política. Refazer.'": "'The policy is not cited. Redo it.'",
+  "'Resposta aprovada.'": "'Answer approved.'",
+  "'Plano: Redator'": "'Plan: Writer'",
+  "'Segue o plano.'": "'Follows the plan.'",
+  "'Pausar'": "'Pause'",
+  "`<b>${NAME[id]}</b><br>${S.filter(z=>z.node===id).length} passo(s) neste pedido`": "`<b>${NAME[id]}</b><br>${S.filter(z=>z.node===id).length} step(s) in this request`",
+  "`<b>O grafo está parado.</b> ${esc(cur.pause)}`": "`<b>The graph is paused.</b> ${esc(cur.pause)}`",
+  "'Aprovar'": "'Approve'",
+  "'Recusar'": "'Refuse'",
+  "'Passos'": "'Steps'",
+  "`<b>Resposta final:</b> ${esc(R.final.resposta)}`": "`<b>Final answer:</b> ${esc(R.final.resposta)}`",
+  "'Passo'": "'Step'",
+  "`${k+1} de ${S.length}`": "`${k+1} of ${S.length}`",
+  "'Checkpoints gravados'": "'Checkpoints saved'",
+  "'dá para voltar a qualquer um'": "'you can go back to any of them'",
+  "'Decisões humanas'": "'Human decisions'",
+  "'Novas tentativas'": "'Retries'",
+  "' (aprovado)'": "' (approved)'",
+  "' (recusado)'": "' (refused)'",
+  "'Comparar pedidos'": "'Compare requests'",
+  "'Quanto trabalho cada pedido exige, e quanto disso é coordenação? A tabela usa todas as execuções gravadas.'": "'How much work does each request take, and how much of it is coordination? The table uses every recorded run.'",
+  "'Passos por agente em cada pedido'": "'Steps per agent in each request'",
+  "'Trabalho ou coordenação?'": "'Work or coordination?'",
+  "'Passos do supervisor contra passos de quem resolve.'": "'Supervisor steps versus steps of those who solve the request.'",
+  "'E com um modelo de linguagem?'": "'And with a language model?'",
+  "'Projeção: cada agente faz uma chamada. O supervisor pode usar um modelo menor.'": "'Projection: each agent makes one call. The supervisor can use a smaller model.'",
+  "`<b>Pedido mais trabalhoso:</b> ${esc(RUNS[mx].n)}, com ${tot[mx]} passos. O mais simples precisou de ${Math.min(...tot)}.`": "`<b>Most demanding request:</b> ${esc(RUNS[mx].n)}, with ${tot[mx]} steps. The simplest needed ${Math.min(...tot)}.`",
+  "'Pedido, na ordem da tabela'": "'Request, in table order'",
+  "'Especialistas e pessoa'": "'Specialists and person'",
+  "`<b>${pct(sum(sup)/sum(tot),0)} dos passos são coordenação.</b> É o preço de poder parar, voltar e trocar um agente sem mexer nos outros.`": "`<b>${pct(sum(sup)/sum(tot),0)} of the steps are coordination.</b> That is the price of being able to stop, go back and replace one agent without touching the others.`",
+  "'Segundos por chamada de especialista'": "'Seconds per specialist call'",
+  "'Segundos por chamada do supervisor'": "'Seconds per supervisor call'",
+  "'Tempo de resposta projetado'": "'Projected response time'",
+  "`<b>Pior caso:</b> ${num(Math.max(...v),1)} segundos. Pedidos e Financeiro são código comum, sem modelo, e por isso não somam tempo.`": "`<b>Worst case:</b> ${num(Math.max(...v),1)} seconds. Orders and Finance are ordinary code, with no model, so they add no time.`",
+  "'Voltar no tempo'": "'Go back in time'",
+  "'O que muda no estado a cada passo? O LangGraph grava um checkpoint por passo, e dá para retomar de qualquer um deles.'": "'What changes in the state at each step? LangGraph saves one checkpoint per step, and you can resume from any of them.'",
+  "'Checkpoints da execução'": "'Checkpoints of the run'",
+  "'Clique em um passo.'": "'Click a step.'",
+  "'O que mudou neste passo'": "'What changed in this step'",
+  "'Tamanho do estado'": "'Size of the state'",
+  "'Quanto texto o próximo agente recebe.'": "'How much text the next agent receives.'",
+  "'Execução'": "'Run'",
+  "'Agente'": "'Agent'",
+  "'Campos alterados'": "'Fields changed'",
+  "'Tempo'": "'Time'",
+  "'parado, à espera de uma pessoa'": "'paused, waiting for a person'",
+  "'nenhum'": "'none'",
+  "'<b>Nada mudou no estado.</b> O passo só decidiu o caminho seguinte.'": "'<b>Nothing changed in the state.</b> The step only decided the next path.'",
+  "`<b>Mudou:</b> ${ks.filter(k=>!same.includes(k)).join(', ')}. O resto do estado seguiu igual, e por isso a retomada é barata.`": "`<b>Changed:</b> ${ks.filter(k=>!same.includes(k)).join(', ')}. The rest of the state stayed the same, which is why resuming is cheap.`",
+  "'Checkpoint'": "'Checkpoint'",
+  "'Letras no estado'": "'Characters in the state'",
+  "'Letras'": "'Characters'",
+  "`<b>O estado cresce ${num(y.at(-1)/y[0],1)} vezes</b> do início ao fim. Em conversas longas, convém resumir os fatos antigos.`": "`<b>The state grows ${num(y.at(-1)/y[0],1)} times</b> from start to end. In long conversations, it is worth summarizing old facts.`",
+  "'Quanto um time de agentes poupa no atendimento? A parte que exige aprovação humana continua com pessoas.'": "'How much does a team of agents save in customer service? The part that needs human approval stays with people.'",
+  "'Conta o tempo poupado nos pedidos resolvidos do começo ao fim.'": "'Counts the time saved on requests solved from start to finish.'",
+  "'Pedidos por mês'": "'Requests per month'",
+  "'Minutos por pedido hoje'": "'Minutes per request today'",
+  "'Pedidos resolvidos sem pessoa'": "'Requests solved without a person'",
+  "'Resolvidos sem pessoa'": "'Solved without a person'",
+  "'Custo da hora de atendimento'": "'Hourly cost of customer service'",
+  "'Custo de IA por pedido'": "'AI cost per request'",
+  "'Operação por mês'": "'Operation per month'",
+  "'Implantação'": "'Setup'",
+  "'Canal'": "'Channel'",
+  "'WhatsApp, site ou voz'": "'WhatsApp, website or voice'",
+  "'Recebe o pedido e identifica o cliente.'": "'Receives the request and identifies the customer.'",
+  "'A mensagem entra na fila humana.'": "'The message joins the human queue.'",
+  "'LangGraph em Cloud Run'": "'LangGraph on Cloud Run'",
+  "'Monta o plano e escolhe o próximo agente.'": "'Builds the plan and chooses the next agent.'",
+  "'Depois de 12 passos, encerra e chama uma pessoa.'": "'After 12 steps, it stops and calls a person.'",
+  "'Especialistas'": "'Specialists'",
+  "'Gemini ou Claude com ferramentas'": "'Gemini or Claude with tools'",
+  "'Consultam pedidos, políticas e vendas.'": "'Look up orders, policies and sales.'",
+  "'Tentam de novo duas vezes e avisam o supervisor.'": "'They retry twice and tell the supervisor.'",
+  "'PostgreSQL'": "'PostgreSQL'",
+  "'Guardam o estado depois de cada passo.'": "'Save the state after each step.'",
+  "'A execução pausa, em vez de seguir sem registro.'": "'The run pauses instead of going on without a record.'",
+  "'Aprovação'": "'Approval'",
+  "'Painel da equipe'": "'Team dashboard'",
+  "'Mostra o pedido, os fatos e o valor antes da decisão.'": "'Shows the request, the facts and the amount before the decision.'",
+  "'Sem resposta em 4 horas, avisa o gestor.'": "'With no answer in 4 hours, it notifies the manager.'",
+  "'Avaliação'": "'Evaluation'",
+  "'Casos de teste e LangSmith'": "'Test cases and LangSmith'",
+  "'Repete pedidos conhecidos antes de cada publicação.'": "'Repeats known requests before each release.'",
+  "'A versão nova não é publicada.'": "'The new version is not released.'",
+  "'acima de 30%'": "'above 30%'",
+  "'Ler as conversas que falharam'": "'Read the conversations that failed'",
+  "'Passos por pedido'": "'Steps per request'",
+  "'até 12'": "'up to 12'",
+  "'Procurar laços entre agentes'": "'Look for loops between agents'",
+  "'Aprovações paradas'": "'Pending approvals'",
+  "'até 4 horas'": "'up to 4 hours'",
+  "'Avisar o gestor'": "'Notify the manager'",
+  "'Custo por pedido'": "'Cost per request'",
+  "'até R$ 0,30'": "'up to R$ 0.30'",
+  "'Trocar o modelo do supervisor'": "'Change the supervisor\\'s model'",
+  "'Supervisor central'": "'Central supervisor'",
+  "'Agentes que conversam livremente'": "'Agents that talk freely'",
+  "'Cada passo tem dono, e o caminho pode ser auditado'": "'Each step has an owner, and the path can be audited'",
+  "'Parar com interrupt()'": "'Stopping with interrupt()'",
+  "'Pedir confirmação no texto'": "'Asking for confirmation in the text'",
+  "'O reembolso não acontece sem uma decisão gravada'": "'The refund does not happen without a recorded decision'",
+  "'Código para consultar pedidos'": "'Code to look up orders'",
+  "'Modelo de linguagem'": "'A language model'",
+  "'A resposta é exata, rápida e sem custo por uso'": "'The answer is exact, fast and has no cost per use'"
+ },
+ "after": [
+  [
+   "pedidos",
+   "orders"
+  ],
+  [
+   "pedido",
+   "request"
+  ],
+  [
+   "plano",
+   "plan"
+  ],
+  [
+   "fatos",
+   "facts"
+  ],
+  [
+   "tentativas",
+   "retries"
+  ],
+  [
+   "resposta",
+   "answer"
+  ],
+  [
+   "revisao",
+   "review"
+  ],
+  [
+   "politicas",
+   "policies"
+  ],
+  [
+   "vendas",
+   "sales"
+  ],
+  [
+   "financeiro",
+   "finance"
+  ],
+  [
+   "redator",
+   "writer"
+  ],
+  [
+   "revisor",
+   "reviewer"
+  ],
+  [
+   "humano",
+   "human"
+  ],
+  [
+   "aprovar",
+   "approve"
+  ],
+  [
+   "recusar",
+   "refuse"
+  ],
+  [
+   "refazer",
+   "redo"
+  ]
+ ]
+}

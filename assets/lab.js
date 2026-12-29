@@ -1,4 +1,5 @@
 // Base comum das demos: gráficos em SVG, controles e formatação. Sem dependências.
+import {divulga} from './divulga.js';
 const NS='http://www.w3.org/2000/svg',$root=document.documentElement;
 // demos/<projeto>/index.html é em português e en.html, em inglês; textos comuns saem de tr(pt,en)
 export const EN=$root.lang.startsWith('en'),tr=(pt,en)=>EN?en:pt;const LOC=tr('pt-BR','en-US');
@@ -6,9 +7,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const h=(tag,at={},...kids)=>{const e=document.createElement(tag);for(const k in at){if(k==='html')e.innerHTML=at[k];else if(k.startsWith('on'))e.addEventListener(k.slice(2),at[k]);else if(at[k]!=null&&at[k]!==false)e.setAttribute(k,at[k]===true&&!k.startsWith('aria')?'':at[k]);}
   kids.flat().forEach(c=>c!=null&&e.append(c));return e;};
 const s=(tag,at={},text)=>{const e=document.createElementNS(NS,tag);for(const k in at)if(at[k]!=null)e.setAttribute(k,at[k]);if(text!=null)e.textContent=text;return e;};
-export {esc,h};
+export {esc,h,s,plot,frame,block,legend,left,inside,lite,dark,wrap,setTable,calm};export const grade=()=>grid;
 export const C=i=>`var(--s${i})`;
-export const num=(v,d=0)=>Number(v).toLocaleString(LOC,{minimumFractionDigits:d,maximumFractionDigits:d});
+export const num=(v,d=0)=>(Math.abs(v)<.5*10**-d?0:Number(v)).toLocaleString(LOC,{minimumFractionDigits:d,maximumFractionDigits:d});
 export const pct=(v,d=1)=>num(v*100,d)+'%';
 export const brl=(v,d=0)=>(v<0?'−':'')+'R$ '+num(Math.abs(v),d);
 export const short=v=>Math.abs(v)>=1e6?num(v/1e6,1)+tr(' mi','M'):Math.abs(v)>=1e4?num(v/1e3,0)+tr(' mil','k'):num(v,Math.abs(v)<10&&v%1?1:0);
@@ -40,7 +41,7 @@ export function page({title,lead,tags=[],how=[],limits=[],code}){
   const src='https://github.com/jhondados/portfolio/tree/main/';
   const slug=location.pathname.split('/').filter(p=>p&&!/^(index|en)(\.html)?$/.test(p)).pop(),mb=h('button',{class:'all',type:'button','aria-haspopup':'dialog',onclick:()=>menu.then(m=>m.open())},tr('Todos os projetos','All projects')),more=h('section',{class:'more'}),menu=import('./menu.js');document.body.style.setProperty('--img',`url(${MK}${['cidade','dados','blocos','datacenter'][[...slug].reduce((a,c)=>a+c.charCodeAt(0),0)%4]}.webp)`);
   document.body.append(h('div',{class:'smoke','aria-hidden':'true'}),h('div',{class:'bar'},h('div',{},h('div',{class:'home'},h('a',{class:'brand',href:HOME,'aria-label':'ia.on, '+tr('por Jhon Martinez. Ir para o início','by Jhon Martinez. Go to the home page')},h('img',{class:'dia',src:MK+'ia-on.svg',alt:''}),h('img',{class:'noite',src:MK+'ia-on-claro.svg',alt:''}),tr('por Jhon Martinez','by Jhon Martinez')),mb),h('nav',{},h('a',{class:'opt',href:src+(code||'demos/'+slug)},tr('Código','Code')),h('a',{href:tr('en.html','./'),hreflang:tr('en','pt-BR'),lang:tr('en','pt-BR'),onclick:()=>{try{localStorage.setItem('jem_lang',tr('en','pt'));}catch{}}},tr('English','Português')),tb))),main,tip);
-  main.append(h('div',{class:'top'},h('img',{class:'on3d',src:MK+'on.webp',alt:'','aria-hidden':'true'}),h('h1',{},title),h('p',{class:'lead'},lead),h('ul',{class:'tags'},tags.map(t=>h('li',{},t)))));
+  main.append(h('div',{class:'top'},h('img',{class:'on3d',src:MK+'on.webp',alt:'','aria-hidden':'true'}),h('h1',{},title),h('p',{class:'lead'},lead),h('ul',{class:'tags'},tags.map(t=>h('li',{},t))),divulga(slug,tags)));const story=document.querySelector('.story');if(story)main.append(story);
   kbox=h('div',{class:'kpis'});grid=h('div',{class:'grid'});const first=h('div',{class:'panel',id:'p0',role:'tabpanel'},kbox,grid);tabs={nav:h('div',{class:'tabs',role:'tablist','aria-label':tr('Partes do projeto','Project sections'),hidden:true}),list:[]};main.append(tabs.nav,first);tabs.box=first;addTab(tr('Painel','Dashboard'),first);
   main.append(h('section',{class:'about'},h('div',{},h('h3',{},tr('Como funciona','How it works')),h('ul',{},how.map(t=>h('li',{},t)))),h('div',{},h('h3',{},tr('Limites','Limits')),h('ul',{},limits.map(t=>h('li',{},t))))),more);
   if(!q.has('shot'))menu.then(m=>m.start(slug,more)).catch(()=>{mb.onclick=()=>{location.href=HOME;};});
@@ -50,7 +51,7 @@ function addTab(name,panel,build){const i=tabs.list.length,b=h('button',{type:'b
 export function openTab(i){const t=tabs.list[i];if(!t)return;hideTip();tabs.list.forEach((x,j)=>{x.panel.hidden=j!==i;x.b.setAttribute('aria-selected',j===i);x.b.tabIndex=j===i?0:-1;});t.b.scrollIntoView({block:'nearest',inline:'center'});history.replaceState(null,'',i?'#'+(i+1):location.pathname+location.search);
   if(t.build){const keep=grid;grid=t.grid;const b=t.build;t.build=null;try{t.again=b();}finally{grid=keep;}}else if(typeof t.again==='function')t.again();}
 export function tab(name,intro,build){const g=h('div',{class:'grid'}),p=h('div',{class:'panel',id:'p'+tabs.list.length,role:'tabpanel',hidden:true},h('p',{class:'ask1'},intro),g),t=addTab(name,p,build);t.grid=g;tabs.box.after(p);tabs.box=p;if(location.hash==='#'+tabs.list.length)queueMicrotask(()=>openTab(+location.hash.slice(1)-1));}
-export const tiles=(el,list)=>{(el._ti??=box(el,'kpis in')).replaceChildren(...list.map(k=>h('div',{class:'kpi'},h('span',{},k[0]),h('b',{class:k[3]||null},k[1]),k[2]?h('small',{},k[2]):null)));};
+export const tiles=(el,list)=>{(el._ti??=box(el,'kpis in')).replaceChildren(...list.map(k=>h('div',{class:'kpi'},h('span',{},k[0],info(k[0])),h('b',{class:k[3]||null},k[1]),k[2]?h('small',{},k[2]):null)));};
 // impacto: premissas na tela, conta de um ano, caixa com incerteza, sensibilidade e ponto de equilíbrio
 const brs=x=>Math.abs(x)<1e4?brl(x):(x<0?'−':'')+'R$\u00a0'+short(Math.abs(x));
 export function impact({intro,inputs,gain,cost,setup=()=>0,how,years=2}){tab(tr('Impacto no negócio','Business impact'),intro,()=>{
@@ -70,9 +71,16 @@ export function prod({intro,stages,watch,choices}){tab(tr('Em produção','In pr
   const show=(x,b)=>{bs.forEach(q=>q.setAttribute('aria-pressed',q===b));B.replaceChildren(h('h3',{class:'big'},x[0]),h('p',{class:'pill'},x[1]),h('p',{},x[2]),h('div',{class:'say'},h('b',{},tr('Se falhar: ','If it fails: ')),x[3]));};
   stages.forEach(col=>f.append(h('div',{class:'col'},col.map(x=>{const b=h('button',{type:'button','aria-pressed':'false'},h('b',{},x[0]),h('small',{},x[1]));b.onclick=()=>show(x,b);b._x=x;bs.push(b);return b;}))));show(bs[0]._x,bs[0]);
   table(box(W,'tw'),[tr('Medida','Metric'),tr('Limite','Limit'),tr('Ação','Action')],watch);table(box(D,'tw'),[tr('Escolha','Choice'),tr('Em vez de','Instead of'),tr('Por quê','Why')],choices);});}
-export const kpis=list=>{const first=!kbox.childNodes.length;kbox.classList.toggle('live',!first);kbox.replaceChildren(...list.map(k=>h('div',{class:'kpi'},h('span',{},k[0]),h('b',{},k[1]),k[2]?h('small',{},k[2]):null)));if(first&&!calm)kbox.querySelectorAll('b').forEach(b=>countUp(b,b.textContent));};
+// explicação de cada número e gráfico: título -> {o: o que é, p: para que serve, c: como se calcula, l: como ler}
+const EXP={};export const explica=o=>Object.assign(EXP,o);let pop,popB;
+const closePop=()=>{if(!pop||pop.hidden)return;pop.hidden=true;popB?.setAttribute('aria-expanded','false');popB=null;};
+function openPop(b,k){const e=EXP[k],v=x=>typeof x==='function'?x():x;if(!pop){pop=h('div',{class:'pop',role:'dialog',id:'pop',hidden:true});document.body.append(pop);addEventListener('pointerdown',ev=>{if(!pop.contains(ev.target)&&!ev.target.closest?.('.i'))closePop();});addEventListener('keydown',ev=>{if(ev.key==='Escape')closePop();});addEventListener('scroll',closePop,{passive:true});}
+  pop.setAttribute('aria-label',k);pop.innerHTML=`<b class="pt">${esc(k)}</b><dl>${[['o',tr('O que é','What it is')],['p',tr('Para que serve','What it is for')],['c',tr('Como se calcula','How it is calculated')],['l',tr('Como ler','How to read it')]].filter(([q])=>e[q]).map(([q,n])=>`<div class="p${q}"><dt>${n}</dt><dd>${v(e[q])}</dd></div>`).join('')}</dl>`;
+  pop.hidden=false;popB=b;b.setAttribute('aria-expanded','true');const r=b.getBoundingClientRect(),w=pop.offsetWidth,H=pop.offsetHeight;pop.style.left=clamp(r.left+r.width/2-w/2,10,innerWidth-w-10)+'px';pop.style.top=(r.bottom+H+14<innerHeight?r.bottom+9:Math.max(10,r.top-H-9))+'px';}
+const info=k=>{if(!EXP[k])return null;const b=h('button',{class:'i',type:'button','aria-label':tr('Explicar: ','Explain: ')+k,'aria-expanded':'false'},'i');b.onclick=ev=>{ev.stopPropagation();popB===b?closePop():openPop(b,k);};return b;};
+export const kpis=list=>{const first=!kbox.childNodes.length;kbox.classList.toggle('live',!first);kbox.replaceChildren(...list.map(k=>h('div',{class:'kpi'},h('span',{},k[0],info(k[0])),h('b',{},k[1]),k[2]?h('small',{},k[2]):null)));if(first&&!calm)kbox.querySelectorAll('b').forEach(b=>countUp(b,b.textContent));};
 export function card(title,sub,span=6){const body=h('div',{class:'body'}),btn=h('button',{class:'link',type:'button',hidden:true},tr('Ver tabela','View table')),p=h('p',{},sub||''),t=h('div',{class:'tw scroll',hidden:true});
-  const el=h('section',{class:'card',style:`--span:${span}`},h('header',{},h('div',{},h('h2',{},title),p),btn),body,t);grid.append(el);if(!calm){el.classList.add('pre');seen.observe(el);}
+  const el=h('section',{class:'card',style:`--span:${span}`},h('header',{},h('div',{},h('h2',{},title,info(title)),p),btn),body,t);grid.append(el);if(!calm){el.classList.add('pre');seen.observe(el);}
   btn.onclick=()=>{const on=t.hidden;t.hidden=!on;body.hidden=on;btn.textContent=on?tr('Ver gráfico','View chart'):tr('Ver tabela','View table');if(on&&body._table)table(t,...body._table);};
   body._btn=btn;body._t=t;body.sub=x=>p.textContent=x;return body;}
 const setTable=(el,cols,rows)=>{const b=el.closest('.body');if(!b)return;b._table=[cols,rows];b._btn.hidden=false;if(!b._t.hidden)table(b._t,cols,rows);};

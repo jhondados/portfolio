@@ -1,6 +1,6 @@
 """Gera as páginas de cada demo, em português e inglês, os links da página inicial e o sitemap.
 
-A versão em inglês nasce de demo.js mais en.json: "code" troca trechos do programa e "text" troca cada texto.
+A versão em inglês nasce de demo.js mais en.json: "code" troca trechos do programa "text" troca cada texto e "after" troca nomes de campos.
 Se um trecho traduzido não existir mais em demo.js, a geração para e mostra qual foi."""
 import html
 import json
@@ -9,6 +9,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
 SITE = "https://jhondados.github.io/portfolio"
+HIST = json.loads((ROOT / "data/historias.json").read_text(encoding="utf-8"))
+REPO = "https://github.com/jhondados/portfolio"
 SHELL = """<!DOCTYPE html>
 <html lang="{lang}" data-theme="light">
 <head>
@@ -25,11 +27,13 @@ SHELL = """<!DOCTYPE html>
 <link rel="canonical" href="{url}">
 <link rel="alternate" hreflang="pt-BR" href="{site}/demos/{slug}/">
 <link rel="alternate" hreflang="en" href="{site}/demos/{slug}/en.html">
+<script type="application/ld+json">{ld}</script>
 <link rel="icon" href="../../assets/icon.svg">
 <link rel="stylesheet" href="../../assets/lab.css">
 </head>
 <body>
 <noscript>{nojs}</noscript>
+<section class="story">{story}</section>
 <script type="module" src="{js}"></script>
 </body>
 </html>
@@ -46,13 +50,72 @@ def english(js, path):
     for a, b in d["code"] + sorted(d["text"].items(), key=lambda p: -len(p[0])):
         assert a in js, f"{path.parent.name}: texto de en.json não existe em demo.js: {a[:90]}"
         js = js.replace(a, b)
+    for a, b in d.get("after", []):  # nomes de campos, palavra inteira
+        assert re.search(rf"\b{a}\b", js), f"{path.parent.name}: nome não existe: {a}"
+        js = re.sub(rf"\b{a}\b", b, js)
     return f"// Gerado por tools/build.py a partir de demo.js e en.json. Não edite aqui.\n{js}"
 
 
+def story(slug, en):
+    s = {k: html.escape(v) for k, v in HIST[slug]["en" if en else "pt"].items()}
+    a, b = ("Why companies need it", "What this project does") if en else ("Por que as empresas precisam", "O que este projeto faz")
+    return f'<p class="cena">{s["cena"]}</p><div><h2>{a}</h2><p>{s["porque"]}</p></div><div><h2>{b}</h2><p>{s["como"]}</p></div>'
+
+
+def ld(slug, title, lead, url, en):
+    return json.dumps({"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": title, "description": lead, "url": url, "image": f"{SITE}/assets/previews/{slug}.jpg",
+                       "codeRepository": f"{REPO}/tree/main/demos/{slug}", "programmingLanguage": "JavaScript", "inLanguage": "en" if en else "pt-BR", "isAccessibleForFree": True,
+                       "author": {"@type": "Person", "@id": "https://jhonmartinez.com/#jhon", "name": "Jhon Martinez", "url": "https://jhonmartinez.com/"}}, ensure_ascii=False).replace("<", "\\u003c")
+
+
+def readme(folder, slug, title, lead):
+    """README de cada projeto: é o que aparece ao abrir a pasta no GitHub."""
+    p, e = HIST[slug]["pt"], HIST[slug]["en"]
+    (folder / "README.md").write_text(f"""# {title}
+
+> **{p["cena"]}**
+
+[![{title}](../../assets/previews/{slug}.jpg)]({SITE}/demos/{slug}/)
+
+**[Abrir o projeto rodando]({SITE}/demos/{slug}/)** · [Todos os 32 projetos]({SITE}/) · [jhonmartinez.com](https://jhonmartinez.com)
+
+## Por que as empresas precisam
+
+{p["porque"]}
+
+## O que este projeto faz
+
+{p["como"]}
+
+{lead} O método, os dados usados e os limites estão no fim da página do projeto.
+
+## Clonar e trabalhar nele
+
+```bash
+git clone {REPO}.git
+cd portfolio
+python -m http.server 8765
+```
+
+Abra `http://localhost:8765/demos/{slug}/`, edite `demos/{slug}/demo.js` e atualize a página. Para conferir: `python tools/check.py {slug}`.
+
+## In English
+
+**{e["cena"]}** {e["porque"]} {e["como"]}
+
+---
+
+Jhon Martinez · [LinkedIn](https://linkedin.com/in/jhon-e-martinez) · [GitHub](https://github.com/jhondados)
+""", encoding="utf-8", newline="\n")
+
+
 def shell(folder, slug, js, en):
-    title, lead = (html.escape(x) for x in meta(js))
+    raw = meta(js)
+    title, lead = (html.escape(x) for x in raw)
     url = f"{SITE}/demos/{slug}/" + ("en.html" if en else "")
-    (folder / ("en.html" if en else "index.html")).write_text(SHELL.format(title=title, lead=lead, slug=slug, site=SITE, url=url, lang="en" if en else "pt-BR", img="-en" if en else "", js="demo.en.js" if en else "demo.js", nojs="This demo needs JavaScript." if en else "Esta demo precisa de JavaScript."), encoding="utf-8", newline="\n")
+    if not en:
+        readme(folder, slug, *raw)
+    (folder / ("en.html" if en else "index.html")).write_text(SHELL.format(story=story(slug, en), ld=ld(slug, *raw, url, en), title=title, lead=lead, slug=slug, site=SITE, url=url, lang="en" if en else "pt-BR", img="-en" if en else "", js="demo.en.js" if en else "demo.js", nojs="This demo needs JavaScript." if en else "Esta demo precisa de JavaScript."), encoding="utf-8", newline="\n")
 
 
 def tile(p):

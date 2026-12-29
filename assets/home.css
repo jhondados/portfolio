@@ -49,3 +49,5 @@ footer{max-width:1480px;margin:40px auto 0;padding:20px 28px 40px;font-size:14px
 .hero .pt i{animation:ping 2.6s ease-out infinite}@keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--s3) 55%,transparent)}70%,100%{box-shadow:0 0 0 10px transparent}}
 @media print{.pre{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+@media(max-width:560px){.hd{gap:8px}.hd nav{gap:8px;padding:5px 10px;font-size:13px}#th{font-size:0;width:32px;height:34px;padding:0;text-decoration:none}#th::after{content:"\263E";font-size:19px;line-height:1}:root[data-theme=dark] #th::after{content:"\2600"}}
+@media(max-width:350px){.hd nav{gap:7px;font-size:12px}.hero{grid-template-columns:minmax(0,1fr)}.hero .pt{white-space:normal;width:auto}}

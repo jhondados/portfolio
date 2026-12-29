@@ -27,7 +27,7 @@ slugs = args or sorted(p.parent.name for p in ROOT.glob("demos/*/demo.js"))
 CLOSE = {p["s"]: p.get("v", 1) for p in json.loads((ROOT / "data/catalog.json").read_text(encoding="utf-8"))["items"]}
 PROBE = """() => { const t=document.body.innerText, o=[]; if(/NaN|undefined|Infinity|\\[object/.test(t)) o.push('texto: '+t.match(/.{0,40}(NaN|undefined|Infinity|\\[object).{0,30}/)[0]);
  document.querySelectorAll('svg *').forEach(e=>{for(const a of e.attributes) if(/NaN|undefined|Infinity/.test(a.value)&&o.length<4) o.push('svg '+e.tagName+' '+a.name);});
- if(document.documentElement.scrollWidth>innerWidth+1) o.push('rolagem lateral '+document.documentElement.scrollWidth); if(!document.querySelector('.card svg,.card canvas,.card .flow')) o.push('sem gráfico'); return o; }"""
+ if(document.querySelector(".bar nav")&&document.querySelector(".bar nav").getBoundingClientRect().right>innerWidth+1) o.push("topo cortado"); if(document.documentElement.scrollWidth>innerWidth+1) o.push('rolagem lateral '+document.documentElement.scrollWidth); if(!document.querySelector('.card svg,.card canvas,.card .flow')) o.push('sem gráfico'); return o; }"""
 CLIP = """() => { let o=[]; document.querySelectorAll('.card svg text').forEach(t=>{const s=t.closest('svg').getBoundingClientRect(),r=t.getBoundingClientRect(); if(r.width&&(r.left<s.left-3||r.right>s.right+3)) o.push(t.textContent.slice(0,24));}); return [...new Set(o)].slice(0,5); }"""
 bad = 0
 with sync_playwright() as p:
