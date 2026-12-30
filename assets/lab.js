@@ -25,6 +25,7 @@ export function rng(seed=1){let a=seed>>>0;const r=()=>{a=a+0x6D2B79F5|0;let t=M
   r.n=(m=0,d=1)=>m+d*Math.sqrt(-2*Math.log(1-r()))*Math.cos(2*Math.PI*r());r.int=n=>Math.floor(r()*n);r.pick=a=>a[r.int(a.length)];
   r.gamma=k=>{if(k<1)return r.gamma(k+1)*Math.pow(r()||1e-9,1/k);const d=k-1/3,c=1/Math.sqrt(9*d);for(;;){const x=r.n(),v=(1+c*x)**3;if(v>0&&Math.log(r()||1e-9)<.5*x*x+d-d*v+d*Math.log(v))return d*v;}};
   r.beta=(a1,b1)=>{const x=r.gamma(a1),y=r.gamma(b1);return x/(x+y);};return r;}
+if(self!==top)document.addEventListener('click',e=>{const a=e.target.closest?.('a[href]');if(a&&a.origin!==location.origin&&/^http/.test(a.href)){a.target='_blank';a.rel='noopener';}},true);
 export const load=async p=>{const r=await fetch(p);if(!r.ok)throw new Error(tr('Não foi possível carregar ','Could not load ')+p);return r.json();};
 export const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 
