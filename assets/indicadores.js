@@ -5,6 +5,14 @@ Custo por ano|Quanto custa manter o projeto rodando.|Evitar a surpresa depois do
 Resultado no 1º ano|O que sobra depois de pagar tudo no primeiro ano.|Dizer se o projeto se paga logo.|Ganho, menos o custo do ano, menos o valor para começar.|Negativo no primeiro ano não condena: veja em quanto tempo o investimento volta.
 Investimento volta em|Tempo até recuperar o valor gasto para começar.|Comparar projetos com tamanhos diferentes.|Valor para começar, dividido pelo que sobra por mês.|Até 12 meses é rápido. Acima de 24, vale rever as premissas.
 Chance de lucro no 1º ano|Em quantos cenários o primeiro ano termina no azul.|Mostrar o risco, e não só o valor médio.|A página sorteia as premissas 3.000 vezes, para mais e para menos.|Acima de 80%, a decisão resiste a erros nas premissas. Perto de 50%, é cara ou coroa.
+Premissas|Os números que alimentam a conta desta página.|Separa o que é fato do que é suposição.|São exemplos. Cada controle entra direto no resultado ao lado.|Troque pelos números da sua empresa e veja se a decisão muda.
+Resultado em um ano|O que o projeto ganha, o que custa e o que sobra.|Resume a decisão em uma tela.|Ganho anual, menos o custo anual, menos o valor para começar.|Olhe também a chance de lucro, que mostra o risco.
+Caixa acumulado|O dinheiro do projeto mês a mês, desde o começo.|Mostra quando o investimento volta.|Começa negativo, pelo valor inicial, e soma o que sobra a cada mês.|Onde a linha cruza o zero, o projeto se pagou.
+O que mais muda o resultado|O efeito de cada premissa sobre o resultado.|Mostra o que medir com mais cuidado.|Varia uma premissa por vez, 20% para mais e para menos.|A barra maior é a premissa que mais importa.
+Arquitetura|As peças do projeto rodando em uma empresa.|Ajuda a planejar equipe e ferramentas.|É um desenho proposto. Nesta página, tudo roda no navegador.|Siga as setas e clique em uma etapa para ver detalhes.
+Etapa|Os detalhes da etapa escolhida no desenho.|Explica o papel de cada peça.|Texto escrito para este projeto.|Clique em outra etapa para comparar.
+O que vigiar|Os sinais que avisam quando algo sai do normal.|Evita descobrir o problema pelo cliente.|Lista proposta, com limites iniciais.|Ajuste os limites depois de algumas semanas de uso.
+Escolhas de projeto|As decisões técnicas e o motivo de cada uma.|Mostra o que foi trocado pelo quê.|Escritas para este projeto.|Toda escolha tem um custo. Ele também está descrito.
 # ab-test-bayesiano
 Chance de B ser melhor|Probabilidade de a versão B converter mais que a A.|Decidir sem depender do valor-p.|São sorteados 20 mil pares de taxas possíveis, e conta-se em quantos B vence.|Acima de 95%, a troca é segura para a maioria dos casos.
 Ganho mais provável|Quanto B melhora a conversão em relação a A.|Saber se a melhora compensa o trabalho.|É o valor do meio entre os 20 mil sorteios.|É relativo: +10% leva uma taxa de 4,0% para 4,4%.
