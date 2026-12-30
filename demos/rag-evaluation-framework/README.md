@@ -4,7 +4,7 @@
 
 [![Laboratório de avaliação de RAG](../../assets/previews/rag-evaluation-framework.jpg)](https://jhondados.github.io/portfolio/demos/rag-evaluation-framework/)
 
-**[Abrir o projeto rodando](https://jhondados.github.io/portfolio/demos/rag-evaluation-framework/)** · [Todos os 32 projetos](https://jhondados.github.io/portfolio/) · [jhonmartinez.com](https://jhonmartinez.com)
+**[Abrir o projeto rodando](https://jhondados.github.io/portfolio/demos/rag-evaluation-framework/)** · [Todos os 33 projetos](https://jhondados.github.io/portfolio/) · [jhonmartinez.com](https://jhonmartinez.com)
 
 ## Por que as empresas precisam
 

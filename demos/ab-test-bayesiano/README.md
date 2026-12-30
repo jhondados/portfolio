@@ -4,7 +4,7 @@
 
 [![Teste A/B sem autoengano](../../assets/previews/ab-test-bayesiano.jpg)](https://jhondados.github.io/portfolio/demos/ab-test-bayesiano/)
 
-**[Abrir o projeto rodando](https://jhondados.github.io/portfolio/demos/ab-test-bayesiano/)** · [Todos os 32 projetos](https://jhondados.github.io/portfolio/) · [jhonmartinez.com](https://jhonmartinez.com)
+**[Abrir o projeto rodando](https://jhondados.github.io/portfolio/demos/ab-test-bayesiano/)** · [Todos os 33 projetos](https://jhondados.github.io/portfolio/) · [jhonmartinez.com](https://jhonmartinez.com)
 
 ## Por que as empresas precisam
 

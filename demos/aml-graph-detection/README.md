@@ -4,7 +4,7 @@
 
 [![Lavagem de dinheiro em redes de contas](../../assets/previews/aml-graph-detection.jpg)](https://jhondados.github.io/portfolio/demos/aml-graph-detection/)
 
-**[Abrir o projeto rodando](https://jhondados.github.io/portfolio/demos/aml-graph-detection/)** · [Todos os 32 projetos](https://jhondados.github.io/portfolio/) · [jhonmartinez.com](https://jhonmartinez.com)
+**[Abrir o projeto rodando](https://jhondados.github.io/portfolio/demos/aml-graph-detection/)** · [Todos os 33 projetos](https://jhondados.github.io/portfolio/) · [jhonmartinez.com](https://jhonmartinez.com)
 
 ## Por que as empresas precisam
 

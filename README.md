@@ -1,17 +1,17 @@
-# Jhon Martinez · 32 projetos de IA e SRE rodando no navegador
+# Jhon Martinez · 33 projetos de IA e SRE rodando no navegador
 
 **[Abrir o mapa de projetos](https://jhondados.github.io/portfolio/)**. Escreva um problema, como "reduzir fraude", e o mapa traz os projetos mais próximos.
 
-![Mapa com os 32 projetos](assets/previews/home.jpg)
+![Mapa com os 33 projetos](assets/previews/home.jpg)
 
-*English: 32 AI and SRE projects that run in your browser. The home page is available in English and Spanish, and the projects are in Portuguese.*
+*English: 33 AI and SRE projects that run in your browser. The home page is available in English and Spanish, and the projects are in Portuguese.*
 
 ## O que há aqui
 
 | Área | Projetos | Exemplos |
 |---|---|---|
 | IA generativa e agentes | 11 | LangGraph, MCP, RAG, GraphRAG, defesa contra prompt injection |
-| Classificação e diagnóstico | 8 | fraude, crédito, churn, exames, inspeção por imagem, rede neural |
+| Classificação e diagnóstico | 9 | cibersegurança para bancos, fraude, crédito, churn, exames, inspeção por imagem, rede neural |
 | Previsão e decisão | 9 | demanda, manutenção, rotas, preços, inferência causal |
 | SRE e operação | 4 | cluster Kubernetes ao vivo, falha em cascata, observabilidade, MLOps |
 

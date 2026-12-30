@@ -4,7 +4,7 @@
 
 [![Crédito explicável e justo](../../assets/previews/credit-score-explicavel.jpg)](https://jhondados.github.io/portfolio/demos/credit-score-explicavel/)
 
-**[Abrir o projeto rodando](https://jhondados.github.io/portfolio/demos/credit-score-explicavel/)** · [Todos os 32 projetos](https://jhondados.github.io/portfolio/) · [jhonmartinez.com](https://jhonmartinez.com)
+**[Abrir o projeto rodando](https://jhondados.github.io/portfolio/demos/credit-score-explicavel/)** · [Todos os 33 projetos](https://jhondados.github.io/portfolio/) · [jhonmartinez.com](https://jhonmartinez.com)
 
 ## Por que as empresas precisam
 

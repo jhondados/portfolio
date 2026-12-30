@@ -4,7 +4,7 @@
 
 [![Detecção de fraude em Pix](../../assets/previews/fraude-pix-realtime.jpg)](https://jhondados.github.io/portfolio/demos/fraude-pix-realtime/)
 
-**[Abrir o projeto rodando](https://jhondados.github.io/portfolio/demos/fraude-pix-realtime/)** · [Todos os 32 projetos](https://jhondados.github.io/portfolio/) · [jhonmartinez.com](https://jhonmartinez.com)
+**[Abrir o projeto rodando](https://jhondados.github.io/portfolio/demos/fraude-pix-realtime/)** · [Todos os 33 projetos](https://jhondados.github.io/portfolio/) · [jhonmartinez.com](https://jhonmartinez.com)
 
 ## Por que as empresas precisam
 

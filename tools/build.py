@@ -75,7 +75,7 @@ def readme(folder, slug, title, lead):
 
 [![{title}](../../assets/previews/{slug}.jpg)]({SITE}/demos/{slug}/)
 
-**[Abrir o projeto rodando]({SITE}/demos/{slug}/)** · [Todos os 32 projetos]({SITE}/) · [jhonmartinez.com](https://jhonmartinez.com)
+**[Abrir o projeto rodando]({SITE}/demos/{slug}/)** · [Todos os 33 projetos]({SITE}/) · [jhonmartinez.com](https://jhonmartinez.com)
 
 ## Por que as empresas precisam
 

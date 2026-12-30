@@ -4,7 +4,7 @@
 
 [![Apoio ao diagnóstico de tumores de mama](../../assets/previews/saude-deteccao-doencas-imagem.jpg)](https://jhondados.github.io/portfolio/demos/saude-deteccao-doencas-imagem/)
 
-**[Abrir o projeto rodando](https://jhondados.github.io/portfolio/demos/saude-deteccao-doencas-imagem/)** · [Todos os 32 projetos](https://jhondados.github.io/portfolio/) · [jhonmartinez.com](https://jhonmartinez.com)
+**[Abrir o projeto rodando](https://jhondados.github.io/portfolio/demos/saude-deteccao-doencas-imagem/)** · [Todos os 33 projetos](https://jhondados.github.io/portfolio/) · [jhonmartinez.com](https://jhonmartinez.com)
 
 ## Por que as empresas precisam
 

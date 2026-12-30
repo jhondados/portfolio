@@ -4,7 +4,7 @@
 
 [![Observabilidade de um serviço com LLM](../../assets/previews/llm-observability-platform.jpg)](https://jhondados.github.io/portfolio/demos/llm-observability-platform/)
 
-**[Abrir o projeto rodando](https://jhondados.github.io/portfolio/demos/llm-observability-platform/)** · [Todos os 32 projetos](https://jhondados.github.io/portfolio/) · [jhonmartinez.com](https://jhonmartinez.com)
+**[Abrir o projeto rodando](https://jhondados.github.io/portfolio/demos/llm-observability-platform/)** · [Todos os 33 projetos](https://jhondados.github.io/portfolio/) · [jhonmartinez.com](https://jhonmartinez.com)
 
 ## Por que as empresas precisam
 

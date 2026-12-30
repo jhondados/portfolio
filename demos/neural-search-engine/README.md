@@ -4,7 +4,7 @@
 
 [![Busca semântica com vetores](../../assets/previews/neural-search-engine.jpg)](https://jhondados.github.io/portfolio/demos/neural-search-engine/)
 
-**[Abrir o projeto rodando](https://jhondados.github.io/portfolio/demos/neural-search-engine/)** · [Todos os 32 projetos](https://jhondados.github.io/portfolio/) · [jhonmartinez.com](https://jhonmartinez.com)
+**[Abrir o projeto rodando](https://jhondados.github.io/portfolio/demos/neural-search-engine/)** · [Todos os 33 projetos](https://jhondados.github.io/portfolio/) · [jhonmartinez.com](https://jhonmartinez.com)
 
 ## Por que as empresas precisam
 

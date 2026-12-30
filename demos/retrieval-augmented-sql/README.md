@@ -4,7 +4,7 @@
 
 [![Pergunte aos dados: do português ao SQL](../../assets/previews/retrieval-augmented-sql.jpg)](https://jhondados.github.io/portfolio/demos/retrieval-augmented-sql/)
 
-**[Abrir o projeto rodando](https://jhondados.github.io/portfolio/demos/retrieval-augmented-sql/)** · [Todos os 32 projetos](https://jhondados.github.io/portfolio/) · [jhonmartinez.com](https://jhonmartinez.com)
+**[Abrir o projeto rodando](https://jhondados.github.io/portfolio/demos/retrieval-augmented-sql/)** · [Todos os 33 projetos](https://jhondados.github.io/portfolio/) · [jhonmartinez.com](https://jhonmartinez.com)
 
 ## Por que as empresas precisam
 

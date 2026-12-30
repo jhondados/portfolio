@@ -4,7 +4,7 @@
 
 [![Falha em cascata, ao vivo](../../assets/previews/sre-falha-em-cascata.jpg)](https://jhondados.github.io/portfolio/demos/sre-falha-em-cascata/)
 
-**[Abrir o projeto rodando](https://jhondados.github.io/portfolio/demos/sre-falha-em-cascata/)** · [Todos os 32 projetos](https://jhondados.github.io/portfolio/) · [jhonmartinez.com](https://jhonmartinez.com)
+**[Abrir o projeto rodando](https://jhondados.github.io/portfolio/demos/sre-falha-em-cascata/)** · [Todos os 33 projetos](https://jhondados.github.io/portfolio/) · [jhonmartinez.com](https://jhonmartinez.com)
 
 ## Por que as empresas precisam
 

@@ -4,7 +4,7 @@
 
 [![MLOps: o modelo ainda é confiável?](../../assets/previews/mlops-platform-gcp.jpg)](https://jhondados.github.io/portfolio/demos/mlops-platform-gcp/)
 
-**[Abrir o projeto rodando](https://jhondados.github.io/portfolio/demos/mlops-platform-gcp/)** · [Todos os 32 projetos](https://jhondados.github.io/portfolio/) · [jhonmartinez.com](https://jhonmartinez.com)
+**[Abrir o projeto rodando](https://jhondados.github.io/portfolio/demos/mlops-platform-gcp/)** · [Todos os 33 projetos](https://jhondados.github.io/portfolio/) · [jhonmartinez.com](https://jhonmartinez.com)
 
 ## Por que as empresas precisam
 

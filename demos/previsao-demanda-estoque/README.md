@@ -4,7 +4,7 @@
 
 [![Previsão de demanda e estoque](../../assets/previews/previsao-demanda-estoque.jpg)](https://jhondados.github.io/portfolio/demos/previsao-demanda-estoque/)
 
-**[Abrir o projeto rodando](https://jhondados.github.io/portfolio/demos/previsao-demanda-estoque/)** · [Todos os 32 projetos](https://jhondados.github.io/portfolio/) · [jhonmartinez.com](https://jhonmartinez.com)
+**[Abrir o projeto rodando](https://jhondados.github.io/portfolio/demos/previsao-demanda-estoque/)** · [Todos os 33 projetos](https://jhondados.github.io/portfolio/) · [jhonmartinez.com](https://jhonmartinez.com)
 
 ## Por que as empresas precisam
 

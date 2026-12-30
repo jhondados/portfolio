@@ -4,7 +4,7 @@
 
 [![Defesa contra prompt injection](../../assets/previews/llm-security-red-teaming.jpg)](https://jhondados.github.io/portfolio/demos/llm-security-red-teaming/)
 
-**[Abrir o projeto rodando](https://jhondados.github.io/portfolio/demos/llm-security-red-teaming/)** · [Todos os 32 projetos](https://jhondados.github.io/portfolio/) · [jhonmartinez.com](https://jhonmartinez.com)
+**[Abrir o projeto rodando](https://jhondados.github.io/portfolio/demos/llm-security-red-teaming/)** · [Todos os 33 projetos](https://jhondados.github.io/portfolio/) · [jhonmartinez.com](https://jhonmartinez.com)
 
 ## Por que as empresas precisam
 

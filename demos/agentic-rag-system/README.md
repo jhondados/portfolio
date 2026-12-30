@@ -4,7 +4,7 @@
 
 [![RAG com agente que confere a própria busca](../../assets/previews/agentic-rag-system.jpg)](https://jhondados.github.io/portfolio/demos/agentic-rag-system/)
 
-**[Abrir o projeto rodando](https://jhondados.github.io/portfolio/demos/agentic-rag-system/)** · [Todos os 32 projetos](https://jhondados.github.io/portfolio/) · [jhonmartinez.com](https://jhonmartinez.com)
+**[Abrir o projeto rodando](https://jhondados.github.io/portfolio/demos/agentic-rag-system/)** · [Todos os 33 projetos](https://jhondados.github.io/portfolio/) · [jhonmartinez.com](https://jhonmartinez.com)
 
 ## Por que as empresas precisam
 

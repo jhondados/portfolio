@@ -4,7 +4,7 @@
 
 [![Mix de mídia e divisão de verba](../../assets/previews/media-mix-modeling.jpg)](https://jhondados.github.io/portfolio/demos/media-mix-modeling/)
 
-**[Abrir o projeto rodando](https://jhondados.github.io/portfolio/demos/media-mix-modeling/)** · [Todos os 32 projetos](https://jhondados.github.io/portfolio/) · [jhonmartinez.com](https://jhonmartinez.com)
+**[Abrir o projeto rodando](https://jhondados.github.io/portfolio/demos/media-mix-modeling/)** · [Todos os 33 projetos](https://jhondados.github.io/portfolio/) · [jhonmartinez.com](https://jhonmartinez.com)
 
 ## Por que as empresas precisam
 

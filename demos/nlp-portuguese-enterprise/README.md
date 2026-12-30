@@ -4,7 +4,7 @@
 
 [![Classificação de mensagens em português](../../assets/previews/nlp-portuguese-enterprise.jpg)](https://jhondados.github.io/portfolio/demos/nlp-portuguese-enterprise/)
 
-**[Abrir o projeto rodando](https://jhondados.github.io/portfolio/demos/nlp-portuguese-enterprise/)** · [Todos os 32 projetos](https://jhondados.github.io/portfolio/) · [jhonmartinez.com](https://jhonmartinez.com)
+**[Abrir o projeto rodando](https://jhondados.github.io/portfolio/demos/nlp-portuguese-enterprise/)** · [Todos os 33 projetos](https://jhondados.github.io/portfolio/) · [jhonmartinez.com](https://jhonmartinez.com)
 
 ## Por que as empresas precisam
 
