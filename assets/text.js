@@ -8,9 +8,9 @@ const stemE=w=>{if(w.length<4)return w;for(const[a,b]of[['ies','y'],['sses','ss'
 export const terms=t=>(norm(t).match(/[a-z0-9]+/g)||[]).filter(w=>!(lang.en?STOPE:STOP).has(w)&&w.length>1).map(lang.en?stemE:stem);
 export const grams=(t,n=3)=>{const q=' '+(norm(t).match(/[a-z0-9]+/g)||[]).join(' ')+' ',o=[];for(let i=0;i+n<=q.length;i++)o.push(q.slice(i,i+n));return o;};
 export const count=a=>{const m=new Map();a.forEach(x=>m.set(x,(m.get(x)||0)+1));return m;};
-export function bm25(docs,tok=terms){const T=docs.map(d=>count(tok(d))),L=T.map(m=>sum([...m.values()])),avg=sum(L)/L.length,df=new Map();T.forEach(m=>m.forEach((_,k)=>df.set(k,(df.get(k)||0)+1)));
+export function bm25(docs,tok=terms,k1=1.2,b=.75){const T=docs.map(d=>count(tok(d))),L=T.map(m=>sum([...m.values()])),avg=sum(L)/L.length,df=new Map();T.forEach(m=>m.forEach((_,k)=>df.set(k,(df.get(k)||0)+1)));
   const idf=t=>Math.log(1+(docs.length-(df.get(t)||0)+.5)/((df.get(t)||0)+.5));
-  return q=>{const ts=[...new Set(tok(q))];return T.map((m,i)=>{const why=ts.filter(t=>m.has(t)).map(t=>[t,idf(t)*m.get(t)*2.2/(m.get(t)+1.2*(.25+.75*L[i]/avg))]);return{i,s:sum(why.map(w=>w[1])),why};}).sort((a,b)=>b.s-a.s||a.i-b.i);};}
+  return q=>{const ts=[...new Set(tok(q))];return T.map((m,i)=>{const why=ts.filter(t=>m.has(t)).map(t=>[t,idf(t)*m.get(t)*(k1+1)/(m.get(t)+k1*(1-b+b*L[i]/avg))]);return{i,s:sum(why.map(w=>w[1])),why};}).sort((a,b)=>b.s-a.s||a.i-b.i);};}
 export function tfidf(docs,tok=terms){const T=docs.map(d=>count(tok(d))),df=new Map();T.forEach(m=>m.forEach((_,k)=>df.set(k,(df.get(k)||0)+1)));const vocab=[...df.keys()],ix=new Map(vocab.map((v,i)=>[v,i])),idf=vocab.map(v=>Math.log((1+docs.length)/(1+df.get(v)))+1);
   const vec=t=>{const m=t instanceof Map?t:count(tok(t)),v=new Map();let n=0;m.forEach((c,k)=>{const i=ix.get(k);if(i!=null){const x=(1+Math.log(c))*idf[i];v.set(i,x);n+=x*x;}});n=Math.sqrt(n)||1;v.forEach((x,i)=>v.set(i,x/n));return v;};return{vocab,ix,vec,M:T.map(vec)};}
 export const cosSparse=(a,b)=>{let z=0;a.forEach((x,i)=>{const y=b.get(i);if(y)z+=x*y;});return z;};
