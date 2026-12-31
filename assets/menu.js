@@ -2,7 +2,7 @@
 import {catalog,find} from './find.js';
 import {h,tr} from './lab.js';
 let C,D,list,inp,here;const L=tr('pt','en'),PG=tr('','en.html'),count=n=>n===1?tr('1 projeto','1 project'):`${n} ${tr('projetos','projects')}`;
-const tile=(p,big)=>h('li',{},h('a',{href:`../${p.s}/${PG}`,'aria-current':p.s===here?'page':null},h('img',{src:`../../assets/previews/${p.s}${big?tr('','-en'):'-s'}.webp`,alt:'',loading:'lazy',width:480,height:300}),h('b',{},p[L][0]),h('small',{},p[L][1])));
+const tile=(p,big)=>h('li',{},h('a',{href:p.u?p.u+tr('','en/'):`../${p.s}/${PG}`,'aria-current':p.s===here?'page':null},h('img',{src:`../../assets/previews/${p.s}${big&&!p.u?tr('','-en'):'-s'}.webp`,alt:'',loading:'lazy',width:480,height:300}),h('b',{},p[L][0]),h('small',{},p[L][1])));
 function draw(){const r=find(C,inp.value);if(inp.value.trim()&&r&&r.length)return list.replaceChildren(h('section',{},h('h3',{},count(r.length)),h('ul',{class:'mini'},r.map(x=>tile(x.p)))));
   list.replaceChildren(...(inp.value.trim()&&r?[h('p',{},tr('Nenhum projeto com essas palavras. Veja todos abaixo.','No project with those words. See all of them below.'))]:[]),...C.areas.map((a,i)=>h('section',{},h('h3',{},a[L]),h('ul',{class:'mini'},C.items.filter(p=>p.a===i).map(p=>tile(p))))));}
 export async function start(slug,more){here=slug;C=await catalog('../../');const me=C.items.find(p=>p.s===slug);
