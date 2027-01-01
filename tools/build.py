@@ -121,28 +121,20 @@ def shell(folder, slug, js, en):
 
 
 LER = json.loads((ROOT / "data/leituras.json").read_text(encoding="utf-8"))
+CENAS = json.loads((ROOT / "data/cenas.json").read_text(encoding="utf-8"))  # título e história de cada projeto, em pt, en e es
 
 
 def tile(p):
     name, line = (html.escape(x) for x in p["pt"])
-    href = p.get("u") or f'demos/{p["s"]}/'
-    return (f'<a class="t a{p["a"]}" href="{href}" data-s="{p["s"]}"><img src="assets/previews/{p["s"]}-r.webp" alt="{html.escape(LER[p["s"]]["pt"][0])}" width="480" height="360" loading="lazy">'
-            f'<span class="n"><b>{name}</b><i>{line}</i><em><strong>Como ler:</strong> <span>{html.escape(LER[p["s"]]["pt"][1])}</span></em></span></a>')
-
-
-def novo(p):
-    """Projeto com repositório e página próprios: capa grande e botões para abrir em português, em inglês e ver o código."""
-    name, (cena, texto) = html.escape(p["pt"][0]), (html.escape(x) for x in p["c"]["pt"])
-    return (f'<article class="a{p["a"]}" data-n="{p["s"]}"><a class="nv-i" href="{p["u"]}" tabindex="-1" aria-hidden="true"><img src="assets/previews/{p["s"]}.webp" alt="" width="1600" height="1000" loading="lazy"></a>'
-            f'<div><h3>{name}</h3><p class="cn">{cena}</p><p>{texto}</p><p class="ln"><a class="btn" href="{p["u"]}" hreflang="pt-BR" lang="pt-BR">Português</a><a class="btn alt" href="{p["u"]}en/" hreflang="en" lang="en">English</a>'
-            f'<a class="gt" href="https://github.com/jhondados/{p["s"]}"><span data-c>Código</span></a></p></div></article>')
+    titulo, cena = (html.escape(x) for x in CENAS[p["s"]]["pt"])
+    return (f'<a class="t a{p["a"]}" href="demos/{p["s"]}/" data-s="{p["s"]}"><img src="assets/previews/{p["s"]}-r.webp" alt="{html.escape(LER[p["s"]]["pt"][0])}" width="480" height="360" loading="lazy">'
+            f'<span class="n"><b>{name}</b><i>{line}</i><em><strong>{titulo}</strong> <span>{cena}</span></em></span></a>')
 
 
 if __name__ == "__main__":
     items = json.loads((ROOT / "data/catalog.json").read_text(encoding="utf-8"))["items"]
     demos = {js.parent.name: js for js in ROOT.glob("demos/*/demo.js")}
-    aqui, fora = [p for p in items if "u" not in p], [p for p in items if "u" in p]  # fora: projetos com repositório próprio
-    assert {p["s"] for p in aqui} == set(demos), set(demos) ^ {p["s"] for p in aqui}
+    assert {p["s"] for p in items} == set(demos) == set(CENAS), set(demos) ^ {p["s"] for p in items}
     for slug, js in demos.items():
         pt, tr = js.read_text(encoding="utf-8"), js.parent / "en.json"
         shell(js.parent, slug, pt, False)
@@ -154,9 +146,7 @@ if __name__ == "__main__":
     page = home.read_text(encoding="utf-8")
     a, b = "<!-- projetos -->", "<!-- /projetos -->"
     page = page[: page.index(a) + len(a)] + "\n" + "\n".join(tile(p) for p in items) + "\n" + page[page.index(b):]
-    a, b = "<!-- novos -->", "<!-- /novos -->"
-    page = page[: page.index(a) + len(a)] + "\n" + "\n".join(novo(p) for p in fora) + "\n" + page[page.index(b):]
     home.write_text(page, encoding="utf-8", newline="\n")
-    urls = [""] + [f'demos/{p["s"]}/{f}' for p in aqui for f in (("", "en.html") if INGLES else ("",))]
+    urls = [""] + [f'demos/{p["s"]}/{f}' for p in items for f in (("", "en.html") if INGLES else ("",))]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}/{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8", newline="\n")
     print(len(items), "projetos")

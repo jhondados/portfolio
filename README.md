@@ -1,22 +1,14 @@
-# Jhon Martinez · 36 projetos de IA, SRE e cibersegurança rodando no navegador
+# Jhon Martinez · 33 projetos de IA, dados e SRE rodando no navegador
 
 **[Abrir o mapa de projetos](https://jhondados.github.io/portfolio/)**. Escolha pela capa ou escreva um assunto, como "reduzir fraude".
 
-![Mapa com os 36 projetos](assets/previews/home.jpg)
+Feito por **Jhon Martinez**, engenheiro de IA e machine learning sênior. [Currículo](https://jhonmartinez.com/curriculo/) · [Os 10 melhores projetos](https://jhonmartinez.com/portfolio/) · [Todos os 53, com a história de cada um](https://jhonmartinez.com/projetos/)
 
-*English: 36 AI, SRE and cybersecurity projects that run in your browser. The home page is available in English and Spanish. The three cybersecurity projects below are also in English, and the others are in Portuguese.*
+![Mapa com os 33 projetos](assets/previews/home.jpg)
 
-## Três projetos de cibersegurança
+*English: 33 AI, data and SRE projects that run in your browser. The home page is available in English and Spanish.*
 
-Cada um tem repositório e página próprios, com dados públicos e mapa do Brasil.
-
-| Projeto | Abrir | Código |
-|---|---|---|
-| **O radar das invasões**: o que já está sendo usado em ataques e o prazo de cada correção | [Português](https://jhondados.github.io/radar-vulnerabilidades-exploradas/) · [English](https://jhondados.github.io/radar-vulnerabilidades-exploradas/en/) | [GitHub](https://github.com/jhondados/radar-vulnerabilidades-exploradas) |
-| **O robô e o golpista**: onde um golpe contra um robô de IA para (banco e golpes simulados) | [Português](https://jhondados.github.io/seguranca-agentes-ia/) · [English](https://jhondados.github.io/seguranca-agentes-ia/en/) | [GitHub](https://github.com/jhondados/seguranca-agentes-ia) |
-| **O detector de impostores**: reconhecer alguém pelo jeito de digitar | [Português](https://jhondados.github.io/biometria-comportamental/) · [English](https://jhondados.github.io/biometria-comportamental/en/) | [GitHub](https://github.com/jhondados/biometria-comportamental) |
-
-## Os outros 33, neste repositório
+## Os projetos por área
 
 | Área | Projetos | Exemplos |
 |---|---|---|

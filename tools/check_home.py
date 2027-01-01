@@ -1,5 +1,4 @@
 """Testa a página inicial: mapa, busca, filtros, línguas, celular e menu dentro das demos. Uso: check_home.py [pasta das imagens]"""
-import json
 import sys
 import threading
 from functools import partial
@@ -10,8 +9,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).parent.parent
 DEMOS = len(list(ROOT.glob("demos/*/demo.js")))
-FORA = [p for p in json.loads((ROOT / "data/catalog.json").read_text(encoding="utf-8"))["items"] if "u" in p]
-N = DEMOS + len(FORA)
+N = DEMOS
 
 
 class Quiet(SimpleHTTPRequestHandler):
@@ -50,10 +48,9 @@ with sync_playwright() as p:
     pg = page(1440, 900)
     pg.goto(base)
     pg.wait_for_timeout(1500)
-    ok(pg.locator(".lst .t:visible").count() == DEMOS and pg.locator("#novos article:visible").count() == len(FORA), "galeria sem todos os projetos")
-    ok(pg.evaluate("[...document.querySelectorAll('.t em span')].every(e=>e.textContent.length>40)"), "projeto sem leitura do gráfico")
+    ok(pg.locator(".lst .t:visible").count() == DEMOS, "galeria sem todos os projetos")
+    ok(pg.evaluate("[...document.querySelectorAll('.t em span')].every(e=>e.textContent.length>40)"), "projeto sem história")
     for i in (0, 3, 17, 31):
-        i += len(FORA)
         pg.locator(".t").nth(i).scroll_into_view_if_needed()
         pg.locator(".t").nth(i).hover()
         pg.wait_for_timeout(1100)
@@ -89,7 +86,7 @@ with sync_playwright() as p:
     pg.locator('[data-v="list"]').click()
     pg.keyboard.press("Escape")
     pg.wait_for_timeout(300)
-    ok(pg.locator(".lst .t:visible").count() == DEMOS and pg.locator("#novos article:visible").count() == len(FORA), "lista sem todos os projetos")
+    ok(pg.locator(".lst .t:visible").count() == DEMOS, "lista sem todos os projetos")
     pg.locator('[data-v="map"]').click()
     for lang in ("es", "en"):
         pg.locator(f'[data-l="{lang}"]').click()
